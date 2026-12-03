@@ -1,0 +1,22 @@
+parameter,symbol,source_file,source_location,raw_value,unit,conversion,final_value,unit_final,target_block,source_type,note
+pole_pairs,p,parameters/motor/motor_parameter.md + load_rm108_motor_parameters.m,pmsm.p,3,-,none,3,-,PMSM/nPolePairs,measured_reported,6-pole machine
+stator_resistance,Rs,parameters/motor/load_rm108_motor_parameters.m,pmsm.Rs,0.0289,Ohm,none,0.0289,Ohm,PMSM/Rs,measured_reported,at 20 degC
+d_axis_inductance,Ld,parameters/motor/load_rm108_motor_parameters.m,pmsm.Ld,0.442,mH,x1e-3,4.42e-4,H,PMSM/Ld,measured_reported,saturation table exists but baseline constant
+q_axis_inductance,Lq,parameters/motor/load_rm108_motor_parameters.m,pmsm.Lq,1.931,mH,x1e-3,1.931e-3,H,PMSM/Lq,measured_reported,saliency 4.3688
+zero_sequence_inductance,L0,parameters/motor/load_rm108_motor_parameters.m,pmsm.L0,0.221,mH,x1e-3,2.21e-4,H,PMSM/L0,ASSUMPTION,0.5*Ld estimate not measured: scan in P2
+pm_flux_linkage,psi_f,parameters/motor/motor_parameter.md + loader,pmsm.FluxPM,0.161,Wb,none,0.161,Wb,PMSM/pm_flux_linkage,measured_reported,peak phase flux
+inertia,J,parameters/motor/load_rm108_motor_parameters.m,pmsm.J,0.035,kg*m^2,none,0.035,kg*m^2,PMSM/J,measured_reported,rotor only
+viscous_damping,B,parameters/motor/load_rm108_motor_parameters.m,pmsm.B,1e-3,N*m*s/rad,none,1e-3,N*m*s/rad,mechanical load,measured_reported,assumed applicable
+rated_phase_current_peak,I_rated,parameters/motor/load_rm108_motor_parameters.m,pmsm.I_rated,500,A peak,none,500,A peak,limits,measured_reported,353.6 Arms
+max_phase_current_peak,I_max_pk,parameters/motor/load_rm108_motor_parameters.m,pmsm.I_max_pk,735.4,A peak,none,735.4,A peak,limits,measured_reported,520 Arms
+max_phase_current_rms,I_max_rms,parameters/motor/load_rm108_motor_parameters.m,pmsm.I_max_rms,520,Arms,none,520,Arms,limits,measured_reported,consistent with peak
+dc_link_voltage,Vdc,parameters/motor/motor_parameter.md + loader,inverter.V_dc,844,V,none,844,V,Voltage Source/dc_voltage,measured_reported,battery bus
+hardware_trip_current,I_trip,parameters/motor/load_rm108_motor_parameters.m,inverter.I_trip,700,A,none,700,A,protection,UNVERIFIED,definition vs I_max_pk unclear; not enforced in models
+pwm_frequency_default,fsw_src,parameters/motor/load_rm108_motor_parameters.m,inverter.fsw_Hz,20,kHz,none,20000,Hz,Converter/switching,measured_reported,used only in P4 frequency sweep
+deadtime_source,Tdead,parameters/motor/load_rm108_motor_parameters.m,inverter.deadtime_s,10,us,x1e-6,1e-5,s,not modelled,UNVERIFIED,20% of 50us period implausible; ideal switches used
+modulation_index_max,m_max,parameters/motor/load_rm108_motor_parameters.m,inverter.modulation_max,0.95,-,none,0.95,-,limiter,design_constraint,5% margin
+study_pwm_frequency,fsw,Release rm108-star-thd-v0.3 selected_settings,selected_settings_v0_3.json pwm,7000,Hz,none,7000,Hz,Converter/switching,study_choice,v0.3 baseline frequency
+study_control_period,Ts,Release v0.3 init script,T_pwm/controlRate,71.43,us,1/14000,7.143e-5,s,controller sample,study_choice,double update
+current_loop_bandwidth,wc,Release v0.3 init script,selected_settings_v0_3.json bandwidth,1500,rad/s,none,1500,rad/s,PI gains,study_choice,Kp=wc*L
+speed_loop_bandwidth,ws,this project,scripts/init_params.m,200,rad/s,none,200,rad/s,PI gains,design_choice,Kp=J*ws
+solver_max_step,dtmax,Release v0.3 settings,T_pwm/steps,142.86,ns,7000*1000,1.4286e-7,s,model config,study_choice,ode23t

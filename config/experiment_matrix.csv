@@ -1,0 +1,23 @@
+case_id,topology,group,pwm_hz,control_mode,common_mode_mode,speed_rpm,torque_Nm,vdc_v,measure_window_s,metrics,status
+STAR_01,STAR,A,7000,FOC,na,2000,10,844,0.1,"THD5k,THD50k,Iph_rms,Ipk,Te_ripple,id_iq_track",NOT_RUN
+STAR_02,STAR,A,7000,FOC,na,3000,20,844,0.1,"THD5k,THD50k,Iph_rms,Ipk,Te_ripple",NOT_RUN
+STAR_03,STAR,A,7000,FOC,na,4000,30,844,0.1,"THD5k,THD50k,Iph_rms,Te_ripple",NOT_RUN
+STAR_04,STAR,A,7000,FOC,na,2000,0..30 ramp,844,0.1,"overshoot,settle_time,peak_current",NOT_RUN
+STAR_05,STAR,A,7000,FOC,na,0..6000 ramp,844,0.1,"speed_step_response,dc_energy",NOT_RUN
+STAR_06,STAR,A,7000,FOC-weakflux,na,5000,30,844,0.1,"id,modulation_margin,Te",NOT_RUN
+STAR_07,STAR,A,7000,FOC,na,-2000,-10,844,0.1,"regen,dc_bus_rise",NOT_RUN
+STAR_08,STAR,B,14000,FOC,na,2000,10,844,0.1,"THD5k,THD50k,switching_count",NOT_RUN
+STAR_09,STAR,B,20000,FOC,na,2000,10,844,0.1,"THD5k,THD50k,switching_count",NOT_RUN
+OE_01,OPEN_END,A,7000,FOC,S0,2000,10,844,0.1,"u0_rms,i0_rms,vcm_pp,Iph_rms,THD",NOT_RUN
+OE_02,OPEN_END,A,7000,FOC,S1,2000,10,844,0.1,"u0_rms,i0_rms,vcm_pp,Iph_rms,THD",NOT_RUN
+OE_03,OPEN_END,A,7000,FOC,S2,2000,10,844,0.1,"u0_rms,i0_rms,vcm_pp,Iph_rms,THD",NOT_RUN
+OE_04,OPEN_END,A,7000,FOC,S1,3000,20,844,0.1,"same_as_OE_02",NOT_RUN
+OE_05,OPEN_END,A,7000,FOC,S1,0..6000 ramp,844,0.1,"base_speed_envelope",NOT_RUN
+OE_06,OPEN_END,B,7000,FOC,S1,2000,10,422,0.1,"half_bus_check",NOT_RUN
+OE_07,OPEN_END,B,14000,FOC,S1,2000,10,844,0.1,"THD5k,switching_count",NOT_RUN
+DTP_01,DUAL_THREE_PHASE,A,7000,dual-dq FOC,na,2000,10,844,0.1,"THD5k,Iph_rms,Ix_Iy,Te_ripple",NOT_RUN
+DTP_02,DUAL_THREE_PHASE,A,7000,dual-dq FOC,na,3000,20,844,0.1,"same_as_DTP_01",NOT_RUN
+DTP_03,DUAL_THREE_PHASE,A,7000,dual-dq FOC,na,0..6000 ramp,844,0.1,"base_speed_envelope",NOT_RUN
+DTP_04,DUAL_THREE_PHASE,A,7000,dual-dq FOC,na,2000,10,844,0.1,"sensitivity_lam_0_15_30_45deg",NOT_RUN
+DTP_05,DUAL_THREE_PHASE,B,14000,dual-dq FOC,na,2000,10,844,0.1,"THD5k",NOT_RUN
+V03_01..09,STAR,V03RECOMPUTE,7000,FOC,na,"2000/3000/4000 x 10/20/30",844,0.1,"THD5k,THD50k,Torque_error",RUNNING

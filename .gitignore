@@ -15,6 +15,11 @@ results/*.mat
 results/**/*.mat
 *.log
 
+# Read-only upstream snapshots and local MATLAB working copies
+/.refs/
+/.matlab-r2026a/
+/data/v03_baseline/
+
 # OS and editor
 .DS_Store
 Thumbs.db

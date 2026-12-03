@@ -2,6 +2,11 @@ function results = audit_release_results()
 %AUDIT_RELEASE_RESULTS Collect fresh simulation records with publication deltas.
 root=fileparts(fileparts(mfilename('fullpath')));
 archive=fullfile(root,'.refs','star_thd_v03','RM108_StarTHD_v0_3');
+if ~isfolder(archive)
+    publishedCopy=fullfile(root,'results','raw','published-v03');
+    unzip(fullfile(root,'.refs','RM108_StarTHD_v0_3.zip'),publishedCopy);
+    archive=fullfile(publishedCopy,'RM108_StarTHD_v0_3');
+end
 relative=fullfile('results','validation','v0.3_rm108_star_7kHz_thd_optimization','optimized');
 published=readtable(fullfile(archive,relative,'matrix_summary_v0_3.csv'),'TextType','string');
 base=table(published.Case,published.CommandSpeed_rpm,published.CommandTorque_Nm, ...

@@ -4,6 +4,8 @@
 | --- | --- | --- |
 | P0 | PASS | main 与参数 SHA、Release 校验、R2026a 许可，以及原 Release 九点复算。 |
 | P1 | PASS | 固定星点工作副本完成九点复算，清理及对照数据见审计和 `results/release_v03_comparison.csv`。 |
-| P2–P4 | 待验收 | 已检查接手时留存的构建及探测文件。 |
+| P2 | PASS | 开绕组双桥与共母线零序网络通过门极映射和名义 S0/S1/S2 实际仿真，见 `VALIDATION.md`。 |
+| P3 | 验证中 | 六相固定 30° 顶层配置已通过更新与名义闭环，扩展工况和磁耦合扫描继续汇总。 |
+| P4 | 汇总中 | 名义及扩展仿真已形成记录，处理两个过零失败并补跑专用工况。 |
 
 本仓库在 `codex/r2026a-topology-comparison` 上分阶段提交。`git log --oneline main..HEAD` 列出实际提交 SHA。

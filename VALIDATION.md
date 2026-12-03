@@ -14,3 +14,9 @@ P0 的 Matlab 调用为 `addpath('scripts'); check_environment`。参考资产�
 ## P1 固定星点复算
 
 `prepare_fixed_star_v03` 在新副本中清除源模型的星角重构电路和控制。R2026a 已运行清理后 2000/3000/4000 rpm 全部 10/20/30 N·m 工况。九点的转速和平均转矩均通过上游有效点判定。清理后的 5 kHz THD 为 0.265%–1.786%，宽频非基波为 5.397%–21.884%。与原版按点比较，5 kHz THD 最大绝对变化为 0.3183 个百分点。逐点证据见 `results/release_v03_comparison.csv`，清理后日志为 `results/raw/fixed-star-{2000,3000,4000}.log`。
+
+## P2 开绕组与零序
+
+PASS。`check_gate_ports` 逐门极驱动详细三相桥，在 10 V 仿真夹具中识别 `AH, AL, BH, BL, CH, CL`。每次只改变对应极，测得开通极 9.2 V（高）或 0.8 V（低），未选极保持 5 V。`results/raw/gate-port-final.log` 为夹具输出。早期离散桥出现异常直流功率，相关模型和输出作为调试记录保存在本地。正式比较复用 v0.3 的详细三相桥与门极多路复用器。
+
+同母线 844 V、7 kHz、2000 rpm、10 N·m 三模式均完成求解。S0/S1/S2 的 `u0` RMS 分别为 62.284、0.533 和 17.181 V，`i0` RMS 为 37.119、1.126 和 1.301 A。S1 相对 S0 降低约 97.0% 的 `i0` RMS。5 μs 死区下，S2 的 `i0` RMS 为 5.459 A，S1 为 6.114 A。S2 的收益依赖死区与零矢量驻留裕量。证据见 `results/raw/final-oew.log` 与 `final-sensitivity.log`。

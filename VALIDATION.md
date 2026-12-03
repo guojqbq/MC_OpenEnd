@@ -20,3 +20,9 @@ P0 的 Matlab 调用为 `addpath('scripts'); check_environment`。参考资产�
 PASS。`check_gate_ports` 逐门极驱动详细三相桥，在 10 V 仿真夹具中识别 `AH, AL, BH, BL, CH, CL`。每次只改变对应极，测得开通极 9.2 V（高）或 0.8 V（低），未选极保持 5 V。`results/raw/gate-port-final.log` 为夹具输出。早期离散桥出现异常直流功率，相关模型和输出作为调试记录保存在本地。正式比较复用 v0.3 的详细三相桥与门极多路复用器。
 
 同母线 844 V、7 kHz、2000 rpm、10 N·m 三模式均完成求解。S0/S1/S2 的 `u0` RMS 分别为 62.284、0.533 和 17.181 V，`i0` RMS 为 37.119、1.126 和 1.301 A。S1 相对 S0 降低约 97.0% 的 `i0` RMS。5 μs 死区下，S2 的 `i0` RMS 为 5.459 A，S1 为 6.114 A。S2 的收益依赖死区与零矢量驻留裕量。证据见 `results/raw/final-oew.log` 与 `final-sensitivity.log`。
+
+## P3 双三相与统一顶层
+
+PASS。`scripts/build_model.m` 生成 `models/PMSM_Topology_Comparison_R2026a.slx`。R2026a 的三个配置均独立通过 `set_param(model,'SimulationCommand','update')` 与 0.015 s 短 `sim`，见 `results/raw/delivery-model-check.log`。双三相的两组绕组通过实际相分离器与两座桥相连，共用六相块的一个转子和 30° 固定结构。`lam` 的单位为 N·m·s/rad，建模中保留物理角度，并用单独粘滞阻尼设置机械摩擦。
+
+名义双三相工况的平均转速 2000.021 rpm，电磁转矩 10.210 N·m，重建转矩与轴侧平衡一致。速度环、两组实际电流反馈、公共 dq 与差模控制均投入。六相参数为总铜量等效假设，来源和敏感性定义见 `config/assumptions.md`。

@@ -19,4 +19,7 @@ study_pwm_frequency,fsw,Release rm108-star-thd-v0.3 selected_settings,selected_s
 study_control_period,Ts,Release v0.3 init script,T_pwm/controlRate,71.43,us,1/14000,7.143e-5,s,controller sample,study_choice,double update
 current_loop_bandwidth,wc,Release v0.3 init script,selected_settings_v0_3.json bandwidth,1500,rad/s,none,1500,rad/s,PI gains,study_choice,Kp=wc*L
 speed_loop_bandwidth,ws,this project,scripts/init_params.m,200,rad/s,none,200,rad/s,PI gains,design_choice,Kp=J*ws
-solver_max_step,dtmax,Release v0.3 settings,T_pwm/steps,142.86,ns,7000*1000,1.4286e-7,s,model config,study_choice,ode23t
+release_solver_max_step,dtmax_release,Release v0.3 settings,T_pwm/steps,142.86,ns,1/(7000*1000),1.4286e-7,s,v0.3 reference model,study_choice,ode23t
+comparison_solver_max_step,dtmax,this project,scripts/init_params.m,714.29,ns,1/(7000*200),7.1429e-7,s,comparison switching step,study_choice,1000 steps per PWM in the separate resolution check
+dual_winding_phase_resistance,RsSix,this project,config/assumptions.md,2,multiplier,2*Rs,0.0578,Ohm,PMSM Six-Phase,synthetic_assumption,Same turns and half conductor cross-section per phase
+dual_electrical_axis_separation,theta_shift,MathWorks R2026a PMSM Six-Phase,fixed block geometry,30,electrical degrees,pi/6,0.5235987756,rad,dual dq transform,fixed_library_geometry,No angular parameter adjustment in R2026a

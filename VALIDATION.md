@@ -26,3 +26,21 @@ PASS。`check_gate_ports` 逐门极驱动详细三相桥，在 10 V 仿真夹具
 PASS。`scripts/build_model.m` 生成 `models/PMSM_Topology_Comparison_R2026a.slx`。R2026a 的三个配置均独立通过 `set_param(model,'SimulationCommand','update')` 与 0.015 s 短 `sim`，见 `results/raw/delivery-model-check.log`。双三相的两组绕组通过实际相分离器与两座桥相连，共用六相块的一个转子和 30° 固定结构。`lam` 的单位为 N·m·s/rad，建模中保留物理角度，并用单独粘滞阻尼设置机械摩擦。
 
 名义双三相工况的平均转速 2000.021 rpm，电磁转矩 10.210 N·m，重建转矩与轴侧平衡一致。速度环、两组实际电流反馈、公共 dq 与差模控制均投入。六相参数为总铜量等效假设，来源和敏感性定义见 `config/assumptions.md`。
+
+## P4 比较矩阵与验收边界
+
+`run_all_cases` 运行共母线名义、分源两种电压预算、动态、四象限、阶跃落压、载波/死区和敏感性场景。`results/metrics.csv` 的 `Status` 记录求解及提取状态，`SteadyValid`、`SpectralValid`、`PowerBalanceValid` 和 `CurrentLimitExceeded` 单独记录工况验收。五个名义 7 kHz 配置的前三项均通过。解析转矩包络独立于开关仿真结果，以 `calc_envelope` 复算。
+
+- `dual_regen_neg` 与 `oew_s0_dead_5us` 首次运行因详细 IGBT 块的连续过零终止。使用自适应过零重试均到达停止时间，并通过末窗稳态和功率检查。原日志为 `final-transients.log`、`final-sensitivity.log`，重试日志为 `final-retry.log`。
+- 0→12,000 rpm 的短加速指令触发限流及调制约束，三个拓扑均未到达指令，实际相电流峰值均超过各自命令上限。预置 8400 rpm 后，开绕组 S1 通过 10,000 rpm 末窗校核。星接与双三相的负 d 轴电流显示弱磁投入，但稳态误差超过 FFT 门槛。
+- 双三相单桥门极关断夹具完成 120 N·m 负载。实际测得 2000.209 rpm、120.228 N·m，关断组最大相电流 RMS 0.038 A。原始记录为 `final-fault.log`，模型入口为 `configure_bridge_shutdown`。
+- R2026a 固定 30° 六相块用磁耦合与绕组电阻做模型敏感性分析。几何角度扫频、实物损耗标定、对地漏电和更复杂故障需要额外资料与模型。
+- 7 kHz 的 1000 步/PWM 细化中，星接和开绕组 S1 已完成，开绕组 S1 的 `i0` RMS 为 1.090 A。双三相的首轮细化遭遇连续过零，保留 `final-resolution-dual.log` 并进行自适应过零复核。
+
+以下示例重跑名义对比与解析包络。
+
+```matlab
+addpath('scripts');
+run_all_cases('main');
+calc_envelope;
+```

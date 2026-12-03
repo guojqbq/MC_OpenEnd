@@ -1,0 +1,71 @@
+MATLAB 26.1.0.3251617 (R2026a) Update 2
+Upstream main cdff966062741fb918a1beefc67e7e4f2bc26e02
+Parameter source e4da21c294b4165d707ba2a1a44b4823b8e70725
+Release ZIP SHA-256 0801916ab9f7f21931ad8539b1d66170e7113a82ee967b2b14aafe3ae33aa31f
+RELEASE_NATIVE points=9; RELEASE_FIXED points=9
+MUX_PORT 1 railsA_B_C=9.200 5.000 5.000
+MUX_PORT 2 railsA_B_C=0.800 5.000 5.000
+MUX_PORT 3 railsA_B_C=5.000 9.200 5.000
+MUX_PORT 4 railsA_B_C=5.000 0.800 5.000
+MUX_PORT 5 railsA_B_C=5.000 5.000 9.200
+MUX_PORT 6 railsA_B_C=5.000 5.000 0.800
+VARIANT_UPDATE_OK STAR
+VARIANT_UPDATE_OK OPEN_END
+VARIANT_UPDATE_OK DUAL_THREE_PHASE
+DELIVERY_SMOKE_OK STAR
+DELIVERY_SMOKE_OK OPEN_END
+DELIVERY_SMOKE_OK DUAL_THREE_PHASE
+CASE_COUNTS total=53 sim_ok=52 fail=1
+SIM_OK dual_20k steady=1 spectrum=1 power=1
+SIM_OK dual_7k steady=1 spectrum=1 power=1
+FAIL dual_7k_fine steady=NaN spectrum=NaN power=NaN
+SIM_OK dual_bridge_shutdown steady=1 spectrum=1 power=1
+SIM_OK dual_dead_2us steady=1 spectrum=1 power=1
+SIM_OK dual_drop steady=1 spectrum=1 power=1
+SIM_OK dual_fw steady=0 spectrum=0 power=1
+SIM_OK dual_fw_initialized steady=0 spectrum=0 power=1
+SIM_OK dual_load_step steady=1 spectrum=1 power=1
+SIM_OK dual_low steady=1 spectrum=1 power=1
+SIM_OK dual_mag_080 steady=1 spectrum=1 power=1
+SIM_OK dual_mag_120 steady=1 spectrum=1 power=1
+SIM_OK dual_r_high steady=1 spectrum=1 power=1
+SIM_OK dual_r_low steady=1 spectrum=1 power=1
+SIM_OK dual_regen_neg steady=1 spectrum=1 power=1
+SIM_OK dual_regen_pos steady=1 spectrum=1 power=1
+SIM_OK dual_speed_step steady=0 spectrum=0 power=1
+SIM_OK iso_dual_full steady=1 spectrum=1 power=1
+SIM_OK iso_dual_split steady=1 spectrum=1 power=1
+SIM_OK iso_oew_full steady=1 spectrum=1 power=1
+SIM_OK iso_oew_split steady=1 spectrum=1 power=1
+SIM_OK oew_20k steady=1 spectrum=1 power=1
+SIM_OK oew_dead_2us steady=1 spectrum=1 power=1
+SIM_OK oew_drop steady=1 spectrum=1 power=1
+SIM_OK oew_fw steady=0 spectrum=0 power=0
+SIM_OK oew_fw_initialized steady=1 spectrum=1 power=1
+SIM_OK oew_l0_high steady=1 spectrum=1 power=1
+SIM_OK oew_l0_low steady=1 spectrum=1 power=0
+SIM_OK oew_load_step steady=1 spectrum=1 power=1
+SIM_OK oew_low steady=1 spectrum=1 power=0
+SIM_OK oew_regen_neg steady=1 spectrum=1 power=1
+SIM_OK oew_regen_pos steady=1 spectrum=1 power=1
+SIM_OK oew_s0_7k steady=1 spectrum=1 power=1
+SIM_OK oew_s0_dead_5us steady=1 spectrum=1 power=1
+SIM_OK oew_s1_7k steady=1 spectrum=1 power=1
+SIM_OK oew_s1_7k_fine steady=1 spectrum=1 power=1
+SIM_OK oew_s1_dead_5us steady=1 spectrum=1 power=1
+SIM_OK oew_s2_7k steady=1 spectrum=1 power=1
+SIM_OK oew_s2_dead_10us steady=1 spectrum=1 power=1
+SIM_OK oew_s2_dead_5us steady=1 spectrum=1 power=1
+SIM_OK oew_speed_step steady=0 spectrum=0 power=1
+SIM_OK star_20k steady=1 spectrum=1 power=1
+SIM_OK star_7k steady=1 spectrum=1 power=1
+SIM_OK star_7k_fine steady=1 spectrum=1 power=1
+SIM_OK star_dead_2us steady=1 spectrum=1 power=1
+SIM_OK star_drop steady=1 spectrum=1 power=1
+SIM_OK star_fw steady=0 spectrum=0 power=1
+SIM_OK star_fw_initialized steady=0 spectrum=0 power=1
+SIM_OK star_load_step steady=1 spectrum=1 power=1
+SIM_OK star_low steady=1 spectrum=1 power=1
+SIM_OK star_regen_neg steady=1 spectrum=1 power=1
+SIM_OK star_regen_pos steady=1 spectrum=1 power=1
+SIM_OK star_speed_step steady=0 spectrum=0 power=1

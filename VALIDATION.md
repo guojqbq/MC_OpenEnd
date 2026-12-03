@@ -29,13 +29,13 @@ PASS。`scripts/build_model.m` 生成 `models/PMSM_Topology_Comparison_R2026a.sl
 
 ## P4 比较矩阵与验收边界
 
-`run_all_cases` 运行共母线名义、分源两种电压预算、动态、四象限、阶跃落压、载波/死区和敏感性场景。`results/metrics.csv` 的 `Status` 记录求解及提取状态，`SteadyValid`、`SpectralValid`、`PowerBalanceValid` 和 `CurrentLimitExceeded` 单独记录工况验收。五个名义 7 kHz 配置的前三项均通过。解析转矩包络独立于开关仿真结果，以 `calc_envelope` 复算。
+`run_all_cases` 的 53 个共母线、分源、动态、四象限、跌落、频率、死区和敏感性工况均完成求解和指标提取。`results/metrics.csv` 的 `Status` 记录执行结果，`SteadyValid`、`SpectralValid`、`PowerBalanceValid` 和 `CurrentLimitExceeded` 单独记录工况验收。五个名义 7 kHz 配置的前三项均通过。解析转矩包络独立于开关仿真结果，以 `calc_envelope` 复算。
 
 - `dual_regen_neg` 与 `oew_s0_dead_5us` 首次运行因详细 IGBT 块的连续过零终止。使用自适应过零重试均到达停止时间，并通过末窗稳态和功率检查。原日志为 `final-transients.log`、`final-sensitivity.log`，重试日志为 `final-retry.log`。
 - 0→12,000 rpm 的短加速指令触发限流及调制约束，三个拓扑均未到达指令，实际相电流峰值均超过各自命令上限。预置 8400 rpm 后，开绕组 S1 通过 10,000 rpm 末窗校核。星接与双三相的负 d 轴电流显示弱磁投入，但稳态误差超过 FFT 门槛。
 - 双三相单桥门极关断夹具完成 120 N·m 负载。实际测得 2000.209 rpm、120.228 N·m，关断组最大相电流 RMS 0.038 A。原始记录为 `final-fault.log`，模型入口为 `configure_bridge_shutdown`。
 - R2026a 固定 30° 六相块用磁耦合与绕组电阻做模型敏感性分析。几何角度扫频、实物损耗标定、对地漏电和更复杂故障需要额外资料与模型。
-- 7 kHz 的 1000 步/PWM 细化中，星接和开绕组 S1 已完成，开绕组 S1 的 `i0` RMS 为 1.090 A。双三相的首轮细化遭遇连续过零，保留 `final-resolution-dual.log` 并进行自适应过零复核。
+- 7 kHz 的 1000 步/PWM 细化中，星接、开绕组 S1 和双三相均通过稳态、频谱与功率检查。双三相首轮因连续过零终止，自适应复跑完成，见 `final-resolution-dual-retry.log`。三者低频 THD 分别为 1.853%、11.787% 和 8.736%。开绕组 S1 的 `i0` RMS 为 1.090 A。
 
 以下示例重跑名义对比与解析包络。
 

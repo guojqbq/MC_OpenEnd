@@ -3,6 +3,9 @@ Upstream main cdff966062741fb918a1beefc67e7e4f2bc26e02
 Parameter source e4da21c294b4165d707ba2a1a44b4823b8e70725
 Release ZIP SHA-256 0801916ab9f7f21931ad8539b1d66170e7113a82ee967b2b14aafe3ae33aa31f
 RELEASE_NATIVE points=9; RELEASE_FIXED points=9
+MODEL SHA-256 031b7f572db6d11621509c89b4f50d71508a4651876275b885fadb453be8a352
+PPTX SHA-256 2f1799a46b2d9f9df9302641fb8bd250b19a4914e81501ea20f6d8b957703d6c
+PPTX slides=15 native_tables=7 simulation_images=6
 MUX_PORT 1 railsA_B_C=9.200 5.000 5.000
 MUX_PORT 2 railsA_B_C=0.800 5.000 5.000
 MUX_PORT 3 railsA_B_C=5.000 9.200 5.000
@@ -15,10 +18,10 @@ VARIANT_UPDATE_OK DUAL_THREE_PHASE
 DELIVERY_SMOKE_OK STAR
 DELIVERY_SMOKE_OK OPEN_END
 DELIVERY_SMOKE_OK DUAL_THREE_PHASE
-CASE_COUNTS total=53 sim_ok=52 fail=1
+CASE_COUNTS total=53 sim_ok=53 fail=0 SteadyValid=45 SpectralValid=45 PowerBalanceValid=50
 SIM_OK dual_20k steady=1 spectrum=1 power=1
 SIM_OK dual_7k steady=1 spectrum=1 power=1
-FAIL dual_7k_fine steady=NaN spectrum=NaN power=NaN
+SIM_OK dual_7k_fine steady=1 spectrum=1 power=1
 SIM_OK dual_bridge_shutdown steady=1 spectrum=1 power=1
 SIM_OK dual_dead_2us steady=1 spectrum=1 power=1
 SIM_OK dual_drop steady=1 spectrum=1 power=1

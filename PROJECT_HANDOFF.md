@@ -59,3 +59,14 @@ plot_four_topology;
 - 车辆质量和传动/轮胎/阻力数据、正式 CLTC/WLTC 速度轨迹、可用再生与附件策略用于替代合成车辆。
 
 低压 4 krpm 代表点和高转速目标使用同一批独立的开关级仿真结果。未通过的行保留在 `switching_checks.csv`，后续可针对弱磁、死区及调制余量继续改进。项目仅用于仿真。
+
+## P12 接续说明（2026-12-04，PARTIAL）
+
+从本分支最新提交继续。P12 只完成条件解析复核和源码修正，未执行 R2026a，原 PPTX 仍为历史 P11。已提交的独立脚本复现命令：
+
+```bash
+node scripts/p12_envelope_reference.mjs
+node scripts/p12_voltage_reference.mjs
+````
+
+本机 R2026a 环境应先核验原 P5–P11 基线，再运行 `run_four_topology('P6')` 生成独立的 `case02_envelope_unlimited.csv` 和 245 kW 对照，按 `docs/AGENT_FULL_TASK.md` 第9节完成可信饱和/热/保护数据审核、新目标持续包络及 P7–P10 联动计算、四拓扑边界附近的开关级验收。先备份历史结果；不要把常参数原始上界用于产品指标。参考脚本输出 p12_reference_envelope/summary、p12_voltage_reference_summary/detail；对比 SVG 已提交。完成本机复核后运行 `plot_four_topology` 与现有 PPT 生成器，实际打开检查 PPTX 再提交。历史 P11 效率/成本数据仅适用于旧 245/250 kW 目标，禁止与 P12 无输入限制性能收益混用。

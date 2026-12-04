@@ -101,6 +101,8 @@ function envelopeChart(slide, title, field, budget, left, top, max, majorUnit, s
 }
 
 const voltage = await csv('case04_minimum');
+const p12Voltage = await csv('p12_voltage_reference_summary');
+const p12Bus = topology => Number(p12Voltage.find(row => row.ResourceCase === 'six_leg_platform' && row.Topology === topology && row.Turns === '1' && row.Feasible === '1').MinimumBus_V).toFixed(0);
 const cycle = await csv('cycle_energy');
 const fixed = topology => voltage.find(row => row.Topology === topology && row.Supply === 'shared' && row.Turns === '1');
 const fixedBus = topology => Number(fixed(topology).MinimumBus_V).toFixed(0);
@@ -146,14 +148,14 @@ const cycleRounded = cycle.map(row => `${Number(row.Net_kWh_per_100km).toFixed(2
 {
   const s = slide('相同控制器资源与最低母线',
     'Case 02 同六桥臂、无电机侧输入限额、应用转矩上限；Case 04 仍为历史受限目标',
-    '来源　P12 独立解析 Case 02 / 历史 Case 04。最低母线目标未重算；高电流开关级待验证。',
-    ['results/four_topology/case02_resources.csv', 'results/four_topology/case04_minimum.csv', 'results/four_topology/switching_checks.csv']);
+    '来源　P12 独立解析 Case 02 及新峰值目标母线匹配；右图为历史 Case 04。高电流开关级待验证。',
+    ['results/four_topology/case02_resources.csv', 'results/four_topology/p12_voltage_reference_summary.csv', 'results/four_topology/case04_minimum.csv', 'results/four_topology/switching_checks.csv']);
   envelopeChart(s, 'Case 02 轴端转矩（N·m）', 'ShaftTorque_Nm', 'Inf', 56, 176, 600, 150, 'case02_reference', 160);
   envelopeChart(s, 'Case 02 轴端功率（kW）', 'ShaftPower_kW', 'Inf', 56, 342, 650, 150, 'case02_reference', 160);
   await picture(s, '05_minimum_bus', 655, 176, 576, 310);
-  text(s, 'Fixed winding minima', `固定绕组最低桥端电压　Y ${fixedBus('Y')} V　Δ ${fixedBus('Delta')} V　OEW ${fixedBus('OEW')} V　DTP ${fixedBus('DTP')} V`,
+  text(s, 'Fixed winding minima', `P12 新峰值目标固定匝数最低桥端电压　Y ${p12Bus('Y')} V　Δ ${p12Bus('Delta')} V　OEW ${p12Bus('OEW')} V　DTP ${p12Bus('DTP')} V`,
     60, 517, 1150, 42, 16, { bold: true });
-  text(s, 'Voltage explanation', 'Case 02 条件峰值 Y/Δ/OEW/DTP 为 333.9/586.8/586.8/333.9 kW；最低母线仍限旧目标。',
+  text(s, 'Voltage explanation', '右图为历史受限目标。新目标匹配未施加电池电流、持续能力及完整热约束，不能直接替换旧成本结论。',
     60, 566, 1150, 54, 15);
 }
 

@@ -2,7 +2,7 @@ function study_controller(P,names,speed,outDir)
 %STUDY_CONTROLLER Fixed positions vs equal half-bridge/die-count budgets.
 devices=study_devices();
 D=devices(devices.Part=="CAB450M12XM3",:);
-data=table; resources=table;
+data=table; unlimited=table; resources=table;
 for name=names
     M=study_machine(P,name);
     legs=M.Positions/2;
@@ -30,8 +30,9 @@ for name=names
         for duty=["peak","continuous"]
             line=maxPeak; copper=M.PeakCopperCurrent;
             if duty=="continuous", line=maxCont; copper=M.ContinuousCopperCurrent; end
-            rows=dq_operating_points(M,speed,line,245e3,copper);
-            rows(1,:)=dq_operating_points(M,speed(1),zeroSpeedLimit,245e3,copper);
+            for budget=[245e3 inf]
+            rows=dq_operating_points(M,speed,line,budget,copper);
+            rows(1,:)=dq_operating_points(M,speed(1),zeroSpeedLimit,budget,copper);
             loss=device_loss(M,D,rows.LinePeak_A,parallel,7000,2e-6,unbalance);
             dies=M.Positions*parallel*D.DiePerPosition;
             areaUnits=dies/(2*D.DiePerPosition);
@@ -40,7 +41,14 @@ for name=names
                 rows.ShaftPower_kW/areaUnits,loss.EventCurrentAboveAnchor, ...
                 'Before',1,'NewVariableNames',{'Topology','ResourceCase','Duty','TjEstimate_C', ...
                 'LineCurrentUtilization','kW_per_HalfBridgeAreaUnit','AboveSwitchingAnchor'});
-            data=[data;rows]; %#ok<AGROW>
+            rows=addvars(rows,repmat(budget/1000,height(rows),1), ...
+                'Before',1,'NewVariableNames',{'DCPreInverterBudget_kW'});
+            if isfinite(budget)
+                data=[data;rows]; %#ok<AGROW>
+            else
+                unlimited=[unlimited;rows]; %#ok<AGROW>
+            end
+            end
         end
         sensors=3+3*(name=="DTP")+3*(name=="Delta");
         terminals=3+3*any(name==["OEW","DTP"]);
@@ -58,6 +66,7 @@ for name=names
     end
 end
 writetable(data,fullfile(outDir,'case02_envelope.csv'));
+writetable(unlimited,fullfile(outDir,'case02_envelope_unlimited.csv'));
 writetable(resources,fullfile(outDir,'case02_resources.csv'));
 fprintf('P6_RESOURCE_OK %d envelope rows and %d resource rows\n',height(data),height(resources));
 end

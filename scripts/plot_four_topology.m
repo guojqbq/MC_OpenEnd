@@ -8,12 +8,20 @@ if ~isfolder(figureDir), mkdir(figureDir); end
 names=["Y","Delta","OEW","DTP"];
 colors=[.11 .37 .66; .75 .48 .09; .02 .49 .45; .43 .38 .59];
 
-C=load_csv('case01_envelope');
-C=C(C.Mode=="S1" & C.Supply=="shared" & C.DCBudget_kW==250 & isfinite(C.ApplicationTorqueCap_Nm),:);
-draw_envelope(C,'01_case01_envelope','844 V, same 735.4 A position capability and 250 kW DC budget');
+% P12: do not confuse imposed motor-input budgets with topology capability.
+% The reference CSV is independently calculated and is NOT switching validation.
+R=load_csv('p12_reference_envelope');
+C=R(R.Scenario=="case01_reference" & isinf(R.MotorInputBudget_kW),:);
+draw_envelope(C,'01_case01_envelope','844 V, same position current / no input cap / application torque cap 549.396 N m');
+C=R(R.Scenario=="case01_reference" & R.MotorInputBudget_kW==250,:);
+draw_envelope(C,'01_case01_budget250','844 V / imposed 250 kW motor input / application torque cap');
+C=R(R.Scenario=="case02_reference" & R.ResourceCase=="six_leg_platform",:);
+draw_envelope(C,'02_case02_envelope','844 V / equal six-leg resources / no input cap / application torque cap');
 C=load_csv('case02_envelope');
 C=C(C.ResourceCase=="six_leg_platform" & C.Duty=="peak",:);
-draw_envelope(C,'02_case02_envelope','Identical six-leg platform, 60 dies, screened rotating peak');
+draw_envelope(C,'02_case02_budget245','Equal six-leg resources / imposed 245 kW motor input / raw constant-parameter bound');
+C=R(R.Scenario=="case02_raw_upper_bound",:);
+draw_envelope(C,'02_case02_raw_bound','Raw constant-parameter bound / NOT validated motor capability');
 
 A=load_csv('case03_efficiency_map');
 F=new_figure();

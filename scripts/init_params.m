@@ -84,6 +84,10 @@ P.bus_scale   = 1;
 P.supply      = 1;  % 1 = shared; 2 = split/isolated; 3 = isolated full link
 P.mode        = 1;  % Open-End S0, S1 or S2
 P.angle_lead_cycles = 0.75;
+P.deltaTriplenFlux_Wb = 0; % Unmeasured; used only in explicit sensitivity cases.
+P.studyIdRef_A = NaN;     % Optional steady dq reference for study fixtures.
+P.studyInitialTorque_Nm = 0;
+P.studyLoadRamp_s = 0;
 
 if nargin > 0 && isstruct(varargin{1})
     f = fieldnames(varargin{1});

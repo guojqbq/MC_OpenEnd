@@ -19,7 +19,7 @@ add_block('simulink/Ports & Subsystems/Variant Subsystem',variant, ...
     'Position',[130 85 375 215],'VariantControlMode','label');
 template=find_system(variant,'SearchDepth',1,'MatchFilter',@Simulink.match.allVariants,'Type','Block');
 for k=2:numel(template), delete_block(template{k}); end
-choices={'STAR','OPEN_END','DUAL_THREE_PHASE'};
+choices={'STAR','OPEN_END','DUAL_THREE_PHASE','DELTA'};
 for k=1:numel(choices)
     target=[variant '/' choices{k}];
     add_block('built-in/SubSystem',target,'Position',[100 75+105*k 310 130+105*k]);

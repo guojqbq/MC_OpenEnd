@@ -1,6 +1,6 @@
 function model = build_switching_drive(model,topology,P)
 %BUILD_SWITCHING_DRIVE Create one fixed, independent Simscape drive.
-assert(ismember(topology,1:3));
+assert(ismember(topology,1:4));
 if bdIsLoaded(model), close_system(model,0); end
 new_system(model);
 ws = get_param(model,'ModelWorkspace');
@@ -11,7 +11,8 @@ set_param(model,'SolverType','Variable-step','Solver','ode23t', ...
     'ReturnWorkspaceOutputs','on');
 openEnd = topology==2;
 dual = topology==3;
-bridges = 1+double(topology~=1);
+delta = topology==4;
+bridges = 1+double(openEnd || dual);
 phases = 3+3*dual;
 electrical = 'ee_lib/';
 mechanical = 'fl_lib/Mechanical/';
@@ -39,7 +40,7 @@ if dual
         'zero_sequence','ee.enum.park.zerosequence.include');
 else
     winding = 'wye';
-    if openEnd, winding = 'openend'; end
+    if openEnd || delta, winding = 'openend'; end
     block([electrical 'Electromechanical/Permanent Magnet/PMSM'],'PMSM', ...
         [820 245],common{:},'Rs','P.Rs','Ld','P.Ld','Lq','P.Lq', ...
         'port_option','ee.enum.threePhasePort.expanded', ...
@@ -59,7 +60,7 @@ if dual
         wire([name '/LConn1'],sprintf('PMSM/LConn%d',k));
         neutral(sprintf('StarPoint%d',k),sprintf('PMSM/LConn%d',2+k),[825+70*(k-1) 370]);
     end
-elseif ~openEnd
+elseif ~openEnd && ~delta
     neutral('StarPoint1','PMSM/LConn4',[825 370]);
 end
 block([mechanical 'Rotational Elements/Mechanical Rotational Reference'], ...
@@ -130,7 +131,28 @@ for bridge = 1:bridges
         if bridge==2, mport = leg+3; end
         pin = sprintf('PMSM/LConn%d',mport);
         if dual, pin = sprintf('Split%d/RConn%d',bridge,leg); end
-        if openEnd && bridge==2
+        if delta
+            line = sprintf('Line%d',leg);
+            name = sprintf('Phase%d',leg);
+            current(line,pole,[x+30 y+60]);
+            node=[line '/RConn2'];
+            current(name,node,[x+85 y+60]);
+            wire([name '/RConn2'],pin);
+            returnPin=sprintf('PMSM/LConn%d',3+mod(leg+1,3)+1);
+            if P.deltaTriplenFlux_Wb~=0
+                % Equal series EMF in all winding branches. This is a
+                % zero-sequence electrical injection, not a torque model.
+                emf=sprintf('DeltaEMF%d',leg);
+                signal=sprintf('DeltaEMFCommand%d',leg);
+                block(controlledSource,emf,[x+36 y+152]);
+                block('nesl_utility/Simulink-PS Converter',signal,[x+10 y+182],'unit','V');
+                wire([signal '/RConn1'],[emf '/RConn1']);
+                wire([emf '/LConn1'],node);
+                wire([emf '/RConn2'],returnPin);
+            else
+                wire(node,returnPin);
+            end
+        elseif openEnd && bridge==2
             wire(pole,pin);
         else
             name = sprintf('Phase%d',k);
@@ -142,7 +164,7 @@ end
 if dual
     voltage('Neutral1','PMSM/LConn3','DC_Reference/LConn1',[890 405]);
     voltage('Neutral2','PMSM/LConn4','DC_Reference/LConn1',[890 465]);
-elseif ~openEnd
+elseif ~openEnd && ~delta
     voltage('Neutral1','PMSM/LConn4','DC_Reference/LConn1',[890 405]);
 end
 
@@ -152,7 +174,7 @@ block('simulink/Sources/Clock','Clock',[35 600]);
 chart('Profile',scenario_code(),[115 580]);
 set_rate('Profile','P.Ts_ctrl');
 connect('Clock/1','Profile/1');
-constant('Scenario','[P.n_ref_rpm P.ramp_s P.speed_step_s P.speed_after_rpm P.T_ref_Nm P.load_step_s P.load_after_Nm P.Vdc P.bus_step_s P.bus_scale P.supply P.start_rpm]',[35 650]);
+constant('Scenario','[P.n_ref_rpm P.ramp_s P.speed_step_s P.speed_after_rpm P.T_ref_Nm P.load_step_s P.load_after_Nm P.Vdc P.bus_step_s P.bus_scale P.supply P.start_rpm P.studyInitialTorque_Nm P.studyLoadRamp_s]',[35 650]);
 connect('Scenario/1','Profile/2');
 block('simulink/Math Operations/Gain','BusProfile',[195 585],'Gain','1');
 connect('Profile/3','BusProfile/1');
@@ -163,6 +185,16 @@ block('nesl_utility/Simulink-PS Converter','LoadCommand',[265 640],'unit','N*m')
 connect('Profile/2','OpposingTorque/1');
 connect('OpposingTorque/1','LoadCommand/1');
 wire('LoadCommand/RConn1','Load/RConn1');
+if delta && P.deltaTriplenFlux_Wb~=0
+    chart('TriplenEMF',sprintf(['function e = triplen(w,theta,c)\n' ...
+        'e = -3*c(1)*c(2)*w*sin(3*c(1)*theta);\nend\n']),[250 520]);
+    set_rate('TriplenEMF','P.Ts_sim');
+    constant('TriplenSettings','[P.p P.deltaTriplenFlux_Wb]',[150 520]);
+    connect('Speed/1','TriplenEMF/1');
+    connect('Angle/1','TriplenEMF/2');
+    connect('TriplenSettings/1','TriplenEMF/3');
+    for k=1:3, connect('TriplenEMF/1',sprintf('DeltaEMFCommand%d/1',k)); end
+end
 
 constant('Zero','0',[150 730]);
 block('simulink/Signal Routing/Mux','PhaseCurrent',[275 730],'Inputs','6');
@@ -191,7 +223,7 @@ connect('Profile/1','FOC/4');
 connect('Profile/2','FOC/5');
 connect('SampleReadDCVoltage/1','FOC/6');
 constant('ControlSettings',sprintf(['[%d P.mode P.Ts_ctrl P.p P.Rs P.Ld P.Lq P.psi_f ' ...
-    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain]'], ...
+    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain P.studyIdRef_A]'], ...
     topology),[355 835]);
 connect('ControlSettings/1','FOC/7');
 
@@ -228,8 +260,13 @@ end
 for k=1:bridges
     signals(end+1,:) = {sprintf('ReadBridgeCurrent%d/1',k),sprintf('idc%d',k)}; %#ok<AGROW>
 end
-for k=1:(~openEnd)*(1+dual)
+for k=1:(~openEnd && ~delta)*(1+dual)
     signals(end+1,:) = {sprintf('ReadNeutral%d/1',k),sprintf('neutral%d',k)}; %#ok<AGROW>
+end
+if delta
+    for k=1:3
+        signals(end+1,:)={sprintf('ReadLine%d/1',k),sprintf('line%d',k)}; %#ok<AGROW>
+    end
 end
 for k=1:size(signals,1)
     var=signals{k,2};
@@ -301,7 +338,7 @@ code = sprintf([ ...
     'function [rpm,load,bus] = profile(t,c)\n' ...
     'rpm=c(12)+(c(1)-c(12))*min(t/max(c(2),eps),1);\n' ...
     'if t>=c(3), rpm=c(4); end\n' ...
-    'load=c(5); if t>=c(6), load=c(7); end\n' ...
+    'load=c(13)+(c(5)-c(13))*min(t/max(c(14),eps),1); if t>=c(6), load=c(7); end\n' ...
     'bus=c(8); if c(11)==2, bus=bus/2; end\n' ...
     'if t>=c(9), bus=bus*c(10); end\n' ...
     'end\n']);

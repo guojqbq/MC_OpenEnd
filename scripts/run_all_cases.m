@@ -29,7 +29,7 @@ load_system(file);
 cleanup=onCleanup(@() close_system(model,0));
 set_param(model,'SimscapeLogType','none');
 variant=[model '/Topology'];
-choices={'STAR','OPEN_END','DUAL_THREE_PHASE'};
+choices={'STAR','OPEN_END','DUAL_THREE_PHASE','DELTA'};
 updated=false(1,numel(choices));
 for k=1:numel(cases)
     scenario=cases(k);
@@ -95,6 +95,7 @@ add('oew_s0_7k',2,struct('mode',0));
 add('oew_s1_7k',2,struct('mode',1));
 add('oew_s2_7k',2,struct('mode',2));
 add('dual_7k',3,struct);
+add('delta_7k',4,struct);
 add('iso_oew_split',2,struct('supply',2,'mode',0));
 add('iso_oew_full',2,struct('supply',3,'mode',0));
 add('iso_dual_split',3,struct('supply',2));

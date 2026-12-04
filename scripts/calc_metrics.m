@@ -17,8 +17,9 @@ assert(any(use) && all(isfinite(i),'all') && all(isfinite(speed)), ...
     'Missing or nonfinite signals in the measurement window.');
 dual = topology==3;
 openEnd = topology==2;
+delta = topology==4;
 phaseCount = 3+3*dual;
-bridgeCount = 1+double(topology~=1);
+bridgeCount = 1+double(openEnd || dual);
 i = i(:,1:phaseCount);
 
 % Reconstruct electromagnetic torque from the electrical state and cross-check
@@ -78,6 +79,8 @@ pole = zeros(numel(t),3*bridgeCount);
 for j = 1:size(pole,2), pole(:,j) = values(out.(sprintf('pole%d',j)),t); end
 if openEnd
     windingVoltage = pole(:,1:3)-pole(:,4:6);
+elseif delta
+    windingVoltage = pole-pole(:,[2 3 1]);
 else
     windingVoltage = pole(:,1:3)-values(out.neutral1,t);
 end
@@ -108,6 +111,15 @@ metrics.PowerBalanceResidual_W = metrics.DCMean_W - metrics.ShaftElectromagnetic
 metrics.PowerBalanceValid = abs(metrics.PowerBalanceResidual_W) < ...
     max(35,0.08*max(abs(metrics.DCMean_W),abs(metrics.ShaftElectromagnetic_W)));
 metrics.CurrentLimitExceeded = metrics.CurrentPeak_A > P.I_max_pk/(1+double(dual));
+if delta
+    line=[values(out.line1,t) values(out.line2,t) values(out.line3,t)];
+    metrics.LineCurrentPeak_A=max(abs(line),[],'all');
+    metrics.LineCurrentWindowPeak_A=max(abs(line(use,:)),[],'all');
+    metrics.LineCurrentRMSMax_A=max(rms(line(use,:),1));
+    metrics.DeltaKCLMaxError_A=max(abs(line-i+i(:,[3 1 2])),[],'all');
+    metrics.ConductionProxy_W=P.Ron_sw*mean(sum(line(use,:).^2,2));
+    metrics.CurrentLimitExceeded=metrics.LineCurrentPeak_A>P.I_max_pk;
+end
 gates = values(out.gates,t);
 assert(~any(gates(:,1:3)+gates(:,4:6)>1,'all') && ...
     ~any(gates(:,7:9)+gates(:,10:12)>1,'all'), 'Gate overlap detected.');
@@ -140,14 +152,15 @@ if ismember('iabc',fields)
     data=out;
     return;
 end
-choices={'STAR','OPEN_END','DUAL_THREE_PHASE'};
+choices={'STAR','OPEN_END','DUAL_THREE_PHASE','DELTA'};
 model=char(out.SimulationMetadata.ModelInfo.ModelName);
 subsystem=[model '/Topology/' choices{topology}];
 names={'iabc','wm','theta','dq','gates','speed_ref','load_ref','bus','idc1', ...
     'pole1','pole2','pole3'};
-if topology>1, names=[names {'idc2','pole4','pole5','pole6'}]; end
-if topology~=2, names{end+1}='neutral1'; end
+if ismember(topology,[2 3]), names=[names {'idc2','pole4','pole5','pole6'}]; end
+if ismember(topology,[1 3]), names{end+1}='neutral1'; end
 if topology==3, names{end+1}='neutral2'; end
+if topology==4, names=[names {'line1','line2','line3'}]; end
 data=struct;
 for k=1:numel(names)
     name=names{k};

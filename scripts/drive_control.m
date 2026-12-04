@@ -11,6 +11,10 @@ persistent speedI currentI fieldI zeroI
 if isempty(speedI)
     speedI = 0;
     currentI = zeros(2,2);
+    if numel(c)>=20 && isfinite(c(20))
+        currentI(:,1)=Rs*[c(19);c(20)];
+        if topology==3, currentI(:,2)=currentI(:,1); end
+    end
     fieldI = 0;
     zeroI = 0;
 end

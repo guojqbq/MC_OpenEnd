@@ -28,6 +28,9 @@ wire('BusCommand/RConn1','Battery/RConn1');
 wire('Battery/RConn2','DC_Reference/LConn1');
 source_resistance('Battery','SourceResistance',[145 100]);
 cap('DC_Link','SourceResistance/RConn1','Battery/RConn2',[150 155]);
+if isfinite(P.studyIqRef_A)
+    set_param([model '/DC_Link'],'vc_specify','on','vc_priority','High','vc','P.Vdc','vc_unit','V');
+end
 voltage('DCVoltage','SourceResistance/RConn1','Battery/RConn2',[155 205]);
 
 % Physical phase configuration and mechanical coupling.
@@ -52,6 +55,14 @@ if P.start_rpm~=0
     set_param([model '/PMSM'],'angular_velocity_specify','on', ...
         'angular_velocity','P.start_rpm','angular_velocity_unit','rpm', ...
         'angular_velocity_priority','High');
+end
+if isfinite(P.studyIqRef_A)
+    axisD='i_d'; axisQ='i_q'; scale='1';
+    if dual, axisD='i_ds'; axisQ='i_qs'; scale='0.5'; end
+    motor=[model '/PMSM'];
+    set_param(motor,[axisD '_specify'],'on',[axisD '_priority'],'High',axisD,[scale '*P.studyIdRef_A'], ...
+        [axisD '_unit'],'A',[axisQ '_specify'],'on',[axisQ '_priority'],'High',axisQ,[scale '*P.studyIqRef_A'], ...
+        [axisQ '_unit'],'A','angular_position_specify','on','angular_position','0','angular_position_unit','rad');
 end
 if dual
     for k = 1:2
@@ -216,6 +227,15 @@ set_param([model '/SampleSpeed'],'InitialCondition','P.start_rpm*pi/30');
 if P.start_rpm~=0
     set_param([model '/SampleReadDCVoltage'],'InitialCondition','P.Vdc');
 end
+if isfinite(P.studyIqRef_A)
+    group1='[1;-0.5;-0.5]*P.studyIdRef_A-[0;-sqrt(3)/2;sqrt(3)/2]*P.studyIqRef_A';
+    group2='zeros(3,1)';
+    if dual
+        group1=['0.5*(' group1 ')'];
+        group2='0.5*(cos([-pi/6;-5*pi/6;pi/2])*P.studyIdRef_A-sin([-pi/6;-5*pi/6;pi/2])*P.studyIqRef_A)';
+    end
+    set_param([model '/SamplePhaseCurrent'],'InitialCondition',['[' group1 ';' group2 ']']);
+end
 connect('SamplePhaseCurrent/1','FOC/1');
 connect('SampleSpeed/1','FOC/2');
 connect('SampleAngle/1','FOC/3');
@@ -223,7 +243,7 @@ connect('Profile/1','FOC/4');
 connect('Profile/2','FOC/5');
 connect('SampleReadDCVoltage/1','FOC/6');
 constant('ControlSettings',sprintf(['[%d P.mode P.Ts_ctrl P.p P.Rs P.Ld P.Lq P.psi_f ' ...
-    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain P.studyIdRef_A]'], ...
+    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain P.studyIdRef_A P.studyIqRef_A]'], ...
     topology),[355 835]);
 connect('ControlSettings/1','FOC/7');
 

@@ -18,8 +18,14 @@ modulation_index_max,m_max,parameters/motor/load_rm108_motor_parameters.m,invert
 study_pwm_frequency,fsw,Release rm108-star-thd-v0.3 selected_settings,selected_settings_v0_3.json pwm,7000,Hz,none,7000,Hz,Converter/switching,study_choice,v0.3 baseline frequency
 study_control_period,Ts,Release v0.3 init script,T_pwm/controlRate,71.43,us,1/14000,7.143e-5,s,controller sample,study_choice,double update
 current_loop_bandwidth,wc,Release v0.3 init script,selected_settings_v0_3.json bandwidth,1500,rad/s,none,1500,rad/s,PI gains,study_choice,Kp=wc*L
-speed_loop_bandwidth,ws,this project,scripts/init_params.m,200,rad/s,none,200,rad/s,PI gains,design_choice,Kp=J*ws
+speed_loop_bandwidth,ws,this project,scripts/init_params.m,55,rad/s,none,55,rad/s,PI gains,design_choice,Kp=1.6*J*ws
 release_solver_max_step,dtmax_release,Release v0.3 settings,T_pwm/steps,142.86,ns,1/(7000*1000),1.4286e-7,s,v0.3 reference model,study_choice,ode23t
 comparison_solver_max_step,dtmax,this project,scripts/init_params.m,714.29,ns,1/(7000*200),7.1429e-7,s,comparison switching step,study_choice,1000 steps per PWM in the separate resolution check
 dual_winding_phase_resistance,RsSix,this project,config/assumptions.md,2,multiplier,2*Rs,0.0578,Ohm,PMSM Six-Phase,synthetic_assumption,Same turns and half conductor cross-section per phase
 dual_electrical_axis_separation,theta_shift,MathWorks R2026a PMSM Six-Phase,fixed block geometry,30,electrical degrees,pi/6,0.5235987756,rad,dual dq transform,fixed_library_geometry,No angular parameter adjustment in R2026a
+delta_winding_voltage_limit,Vwinding,RM108 external characteristics and dq incidence mapping,balanced linear SVPWM,1,ratio,m_max*Vdc,0.95,ratio,Delta FOC and dq envelope,analytic_assumption,Convert AB BC CA requests to pole voltage before carrier
+delta_line_current_limit,Iline,RM108 external characteristics and measured simulation sensor,735.4,A peak,Iline/sqrt(3),424.583,A winding peak,Delta FOC and metric check,study_boundary,Line peak and winding RMS recorded separately
+delta_triplen_flux,psi3,P11 sensitivity only,explicit injected branch voltage,0.00161,Wb,3*p*omega*psi3,0.00161,Wb,Delta common EMF source,study_assumption,Nominal zero and sensitivity at one percent of PM flux
+case04_current_boundary,IdcLimit,P8 study,run_four_topology P8,650,A,none,650,A,platform screen,study_assumption,Shared battery current capability before cable and connector validation
+case04_thermal_winding,TCu,P7–P9 study,configured temperature setpoint,100,degC,Rs20*(1+0.00393*(100-20)),0.03798616,Ohm,dq and partial efficiency,study_assumption,Uniform copper temperature
+case05_overvoltage,Voff,P9 study,screening scenario,60,V,1.1*Vbus+60,60,V,voltage-class stress,study_assumption,Nominal calculation for unmeasured overshoot

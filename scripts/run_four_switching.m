@@ -35,6 +35,11 @@ elseif selection=="representative"
         "weak_field",10000,90,844,1,1,0,200,7000,0;
         "high_heavy",12000,130,844,1,1,0,200,7000,0;
         "regen",4000,-70,844,1,1,0,200,7000,0};
+elseif selection=="replay"
+    points={"replay_low",600,200,844,1,1,0,200,7000,0;
+        "replay_base",4200,260,844,1,1,0,200,7000,0;
+        "replay_weak",10000,90,844,1,1,0,200,7000,0;
+        "replay_high",12000,130,844,1,1,0,200,7000,0};
 elseif selection=="sensitivity"
     points={"s1_lowbus",8000,75,500,1,1,2e-6,200,7000,0;
         "s2_lowbus",8000,75,500,1,2,2e-6,200,7000,0;
@@ -42,7 +47,18 @@ elseif selection=="sensitivity"
         "s2_lowbus_L0half",8000,75,500,1,2,2e-6,200,7000,0;
         "delta_triplen",4000,80,844,1,1,2e-6,200,7000,0.00161;
         "delta_no_triplen",4000,80,844,1,1,2e-6,200,7000,0};
-elseif selection=="lowbus"
+elseif selection=="resolution"
+    points={"replay_low_fine",600,200,844,1,1,0,400,7000,0};
+elseif selection=="regen_check"
+    points={"replay_regen",4000,-70,844,1,1,0,200,7000,0};
+elseif selection=="zero_medium"
+    points={"s1_midbus",4000,80,500,1,1,2e-6,200,7000,0;
+        "s2_midbus",4000,80,500,1,2,2e-6,200,7000,0};
+    assert(all(topologies=="OEW"),'This comparison exercises the paired OEW modes.');
+elseif selection=="reserve_nominal"
+    points={"reserve_nominal",10000,90,844,1,1,0,200,7000,0;
+        "reserve_high",12000,130,844,1,1,0,200,7000,0};
+elseif any(selection==["lowbus","pilot_lowbus","reserve_lowbus"])
     options=readtable(fullfile(outDir,'case04_minimum.csv'),'TextType','string');
     points=cell(0,10);
     for k=1:numel(names)
@@ -50,7 +66,9 @@ elseif selection=="lowbus"
         if isempty(available), continue; end
         [~,j]=min(available.MinimumBus_V);
         option=available(j,:);
-        points(end+1,:)={"lowbus_"+names(k),10000,90,ceil(option.MinimumBus_V+10),option.Turns,1,2e-6,200,7000,0}; %#ok<AGROW>
+        n=10000; tq=90;
+        if selection=="pilot_lowbus", n=4000; tq=80; end
+        points(end+1,:)={selection+"_"+names(k),n,tq,ceil(option.MinimumBus_V+10),option.Turns,1,2e-6,200,7000,0}; %#ok<AGROW>
     end
 else
     error('Unknown switching selection %s.',selection);
@@ -63,11 +81,16 @@ for name=topologies
         point=points(k,:); kind=point{1};
         if selection=="sensitivity" && ((startsWith(kind,"s") && name~="OEW") || ...
                 (startsWith(kind,"delta") && name~="Delta")), continue; end
-        if selection=="lowbus" && kind~="lowbus_"+name, continue; end
+        if any(selection==["lowbus","pilot_lowbus","reserve_lowbus"]) && kind~=selection+"_"+name, continue; end
         id=kind+"_"+name;
         rpm=point{2}; targetTorque=point{3}; bus=point{4}; turns=point{5};
         mode=point{6}; dead=point{7}; steps=point{8}; fsw=point{9}; triplen=point{10};
         M=study_machine(P0,name,bus,turns,"S"+mode);
+        if startsWith(selection,"reserve")
+            % Leave 14% plant/controller reserve in the initial dq target.
+            % The sampled controller, simulation and acceptance limits stay identical.
+            M.Vlimit=0.86*M.Vlimit;
+        end
         dq=dq_operating_points(M,rpm,P0.I_max_pk,250e3,M.PeakCopperCurrent,targetTorque);
         data=table(id,name,rpm,targetTorque,bus,turns,mode,dead,steps,fsw,triplen, ...
             dq.Id_A,dq.LinePeak_A,dq.Feasible,"NOT_RUN",string(version),0,"", ...
@@ -91,6 +114,11 @@ for name=topologies
                 P.start_rpm=rpm; P.studyLoadRamp_s=0.035;
                 P.t_stop=0.16; P.t_meas=0.1; P.studyIdRef_A=dq.Id_A;
                 P.weaken_gain=15;
+                if selection~="representative"
+                    P.studyIqRef_A=dq.Iq_A;
+                    P.studyInitialTorque_Nm=targetTorque;
+                    P.t_stop=0.24;
+                end
                 model='four_topology_switching_case';
             end
             try
@@ -154,9 +182,20 @@ for k=1:numel(files)
 end
 for k=1:numel(files)
     missing=setdiff(fields,records{k}.Properties.VariableNames);
-    for field=missing, records{k}.(field{1})=NaN; end
+    for j=1:numel(missing), records{k}.(missing{j})=NaN; end
     records{k}=records{k}(:,fields);
 end
 T=vertcat(records{:});
+T.Acceptance=repmat("FAIL_EXECUTION",height(T),1);
+simulated=T.Execution=="SIM_OK";
+smoke=startsWith(T.Case,"smoke_");
+T.Acceptance(T.Execution=="ANALYTIC_INFEASIBLE")="NOT_RUN_INFEASIBLE";
+T.Acceptance(simulated & smoke)="PASS_SMOKE";
+T.Acceptance(simulated & ~smoke)="FAIL_STEADY_SPECTRUM_POWER_OR_CURRENT";
+required={'SteadyValid','SpectralValid','PowerBalanceValid','CurrentLimitExceeded'};
+if all(ismember(required,T.Properties.VariableNames))
+    pass=T.SteadyValid==1 & T.SpectralValid==1 & T.PowerBalanceValid==1 & T.CurrentLimitExceeded==0;
+    T.Acceptance(simulated & ~smoke & pass)="PASS_STEADY";
+end
 writetable(T,fullfile(destination,'switching_checks.csv'));
 end

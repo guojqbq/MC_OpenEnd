@@ -1,10 +1,13 @@
-# MC_OpenEnd — PMSM 三拓扑统一仿真研究
+# MC_OpenEnd — PMSM 四拓扑统一仿真研究
 
 本仓库用于在 **MATLAB/Simulink R2026a** 中建立可复现的电机控制仿真，统一比较：
 
 1. 星接三相 PMSM + 单逆变器 + FOC；
 2. 开绕组三相 PMSM + 双逆变器 + FOC，含共模/零序电压与零序电流抑制对照；
-3. 双三相（六相）PMSM + 两组三相逆变器 + FOC。
+3. 双三相（六相）PMSM + 两组三相逆变器 + FOC；
+4. 固定角接 PMSM + 单逆变器 + 绕组电流 FOC 和线电流监测。
+
+P5–P11 交付见 [四拓扑技术报告](docs/four_topology_report.md)、[四页中文汇报](docs/Topology_Comparison_P5_P11.pptx)、[交接与复现](PROJECT_HANDOFF.md) 和 [四拓扑结果](results/four_topology/)。Case 04 母线是常参数解析匹配值，实际低压开关验收以逐点记录为准。
 
 **最新 Claude Agent 完整主指令：** [docs/AGENT_FULL_TASK.md](docs/AGENT_FULL_TASK.md)
 
@@ -36,7 +39,16 @@ run_all_cases('all')                        % 扩展场景，耗时取决于求�
 calc_envelope                              % dq 稳态解析计算
 ```
 
-已生成的顶层模型位于 `models/PMSM_Topology_Comparison_R2026a.slx`。模型工作区自带默认参数。双击 `Topology`，可在运行前选择 `STAR`、`OPEN_END` 或 `DUAL_THREE_PHASE`。`run_all_cases` 支持工况名数组，例如 `run_all_cases(["star_7k","dual_7k"])`。批处理日志列出 Update 和 Sim 状态，指标汇总在 `results/metrics.csv`，原始波形 MAT 在本地 `results/raw/comparison`。
+已生成的顶层模型位于 `models/PMSM_Topology_Comparison_R2026a.slx`。模型工作区自带默认参数。双击 `Topology`，可在运行前选择 `STAR`、`OPEN_END`、`DUAL_THREE_PHASE` 或 `DELTA`。`run_all_cases` 保留历史入口。比较新工况时给旧入口指定单独输出目录，例如 `run_all_cases("delta_7k",fullfile('results','raw','delta_legacy'))`。默认不传输出目录的 P4 入口会重新生成 `results/metrics.csv`，原始波形 MAT 在本地 `results/raw/comparison`。
+
+```matlab
+run_four_topology('all')                    % 四拓扑五 Case，P5–P10
+run_four_switching('smoke')                 % 目标文件的四 Variant 短仿真
+run_four_switching('replay')                % 低速、基速、弱磁和高速代表点
+run_four_switching('collect')               % 汇总本机已经运行的记录与验收状态
+study_switch_events                         % 数据手册能量 × 仿真门极事件
+plot_four_topology                          % 八张 PNG 与 SVG
+```
 
 本次并行运行的原始工况分别位于 `results/raw/study-final-*/raw/comparison`。可将这些目录作为第二个参数传给 `export_results` 合并，后传入的同名工况覆盖先传入的记录。`config/experiment_matrix.csv` 列出名义、频率、供电和动态工况。
 

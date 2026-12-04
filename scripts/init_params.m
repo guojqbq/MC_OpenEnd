@@ -86,6 +86,7 @@ P.mode        = 1;  % Open-End S0, S1 or S2
 P.angle_lead_cycles = 0.75;
 P.deltaTriplenFlux_Wb = 0; % Unmeasured; used only in explicit sensitivity cases.
 P.studyIdRef_A = NaN;     % Optional steady dq reference for study fixtures.
+P.studyIqRef_A = NaN;
 P.studyInitialTorque_Nm = 0;
 P.studyLoadRamp_s = 0;
 

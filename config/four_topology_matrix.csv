@@ -1,0 +1,8 @@
+Case,Topologies,MotorBoundary,SupplyBoundary,ControllerBoundary,PerformanceBoundary,PrimaryEvidence
+01,Y|Delta|OEW|DTP,Same RM108 winding and synthetic equal-copper DTP,844 V shared; split separate,735.4 A peak per bridge position,Electromagnetic upper bound and 200/250/300 kW limits with optional 549.396 Nm cap,case01_envelope.csv
+02,Y|Delta|OEW|DTP,Fixed windings,844 V shared,Same CAB device; equal six half-bridges and equal die count are conditional parallel configurations,245 kW pre-inverter and thermal current screening,case02_resources.csv
+03,Y|Delta|OEW|DTP,Same shaft point; 100 C winding,844 V shared,Same 1200 V part per position; 7 kHz; 2 us,Positive and negative shaft loads with common feasibility mask,case03_efficiency_map.csv
+04,Y|Delta|OEW|DTP,Fixed and equal-copper turn variants,350 to 844 V; split separately,735.4 A peak or 500 A continuous line; 650 A pack limit,Match 362 Y peak and continuous targets,case04_minimum.csv
+05,Y|Delta|OEW|DTP,Turn and conductor optimization for all topologies,350 to 844 V shared,650/750/900/1200 V classes; discrete parallel counts; 5/7/10 kHz,Match Y envelope and screen voltage current loss thermal and normalized BOM,case05_candidates.csv
+Cycle,Y|Delta|OEW|DTP,1950 kg synthetic vehicle,844 V with common regen and auxiliary limits,Case 03 efficiency map,480 s and 5.28125 km with no extrapolation,cycle_energy.csv
+Switch validation,Y|Delta|OEW|DTP,Nominal and study turn variants,844 V and reduced bridge terminal buses,Physical detailed bridges and continuous Simscape motor integrated with fixed-rate gates,600/4200/10000/12000 rpm; 4000 rpm low-bus; deadtime and Delta zero sequence,switching_checks.csv

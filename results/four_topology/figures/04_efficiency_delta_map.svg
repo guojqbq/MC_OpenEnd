@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="268.817mm" height="127mm"
+ viewBox="0 0 762 360"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+<title>Qt SVG Document</title>
+<desc>MATLAB, The MathWorks, Inc. Version 26.1.0.3346908 R2026a Update 5</desc>
+<defs>
+<pattern id="fillPattern24_" x="137" y="97" width="555" height="802" patternUnits="userSpaceOnUse" >
+<image xlink:href="data:image/png;base64, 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" x="0" y="0" width="555" height="802" />
+</pattern>
+<pattern id="fillPattern25_" x="765" y="97" width="555" height="802" patternUnits="userSpaceOnUse" >
+<image xlink:href="data:image/png;base64, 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" x="0" y="0" width="555" height="802" />
+</pattern>
+<pattern id="fillPattern26_" x="1394" y="97" width="555" height="802" patternUnits="userSpaceOnUse" >
+<image xlink:href="data:image/png;base64, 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" x="0" y="0" width="555" height="802" />
+</pattern>
+<pattern id="fillPattern27_" x="1970" y="97" width="32" height="802" patternUnits="userSpaceOnUse" >
+<image xlink:href="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAACAAAAMiCAYAAAAPWsFiAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADFklEQVR4nO3TwRGAMAwEMQPpv2MwZexHNIDGe7l2Zif87vLnADMzZ+7WkF8gB0iQAyTIARLkAAlygAQ5QAIAG8gBEuQACXKABDlAghwgQQ6QIAdIAGADOUCCHCBBDpAgB0iQAyTIARIA2EAOkCAHSJADJMgBEuQACXKABDlAAgAbyAES5AAJcoAEOUCCHCBBDpAAwAZygAQ5QIIcIEEOkCAHSJADJMgBEgDYQA6QIAdIkAMkyAES5AAJcoAEADaQAyTIARLkAAlygAQ5QIIcIEEOkADABnKABDlAghxw5nlSQH6BHOAV5AAJcoAEADaQAyTIARLkAAlygAQ5QIIcIEEOkADABnKABDlAghwgQQ6QIAdIkAMkALCBHCBBDpAgB0iQAyTIARLkAAlygAQANpADJMgBEuQACXKABDlAghwgAYAN5AAJcoAEOUCCHCBBDpAgB0iQAyQAsIEcIEEOkCAHSJADJMgBEuQACQBsIAdIkAMkyAES5AAJcoAEOUCCHCABgA3kAAlygAQ5QIIcIEEOkCAHXLu7JSC/AABADjjf1wLyC+QACXKABDlAghwgQQ6QIAdIAGADOUCCHCBBDpAgB0iQAyTIARLkAAkAbCAHSJADJMgBEuQACXKABDlAAgAbyAES5AAJcoAEOUCCHCBBDpAgB0gAYAM5QIIcIEEOkCAHSJADJMgBEgDYQA6QIAdIkAMkyAES5AAJcoAEOUACABvIARLkAAlygAQ5QIIcIEEOkADABnKABDlAghwgQQ6QIAdIkAMkyAESANhADpAgB0iQA877toD8AjnAK8gBEuQACQBsIAdIkAMkyAES5AAJcoAEOUCCHCABgA3kAAlygAQ5QIIcIEEOkCAHSABgAzlAghwgQQ6QIAdIkAMkyAES5AAJAGwgB0iQAyTIARLkAAlygAQ5QAIAG8gBEuQACXKABDlAghwgQQ6QIAdIAGADOUCCHCBBDpAgB0iQAyTIARIA2EAOkCAHSJADJMgBEuQACXKABDlAAgAbyAES5AAJcoAEOUCCHCBBDrhmdktAfoEc8APrFwxB4CtHvAAAAABJRU5ErkJggg==" x="0" y="0" width="32" height="802" />
+</pattern>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Microsoft YaHei UI" font-size="9" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M39,11 L2070,11 L2070,972 L39,972 L39,11"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,213.534,10.875)"
+font-family="Helvetica" font-size="34" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="34" font-weight="400" font-style="normal"
+ >Common feasible domain / 844 V / 7 kHz / gray = masked</text>
+</g>
+
+<g fill="#ededed" fill-opacity="1" stroke="none" transform="matrix(3.75e-05,0,0,3.75e-05,-15.1,-4.75)"
+font-family="Helvetica" font-size="34" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.37e+06,970000 L1.37e+06,8.99e+06 L6.92e+06,8.99e+06 L6.92e+06,970000 L1.37e+06,970000"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,128.338,28.3953)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >Delta</text>
+</g>
+
+<g fill="url(#fillPattern24_)" stroke="none" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M137,899 L692,899 L692,97 L137,97 L137,899"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,109.588,356.025)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >Speed (krpm)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="137,899 692,899 " />
+<polyline fill="none" vector-effect="none" points="137,97 692,97 " />
+<polyline fill="none" vector-effect="none" points="144.5,899 144.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="144.5,105.02 144.5,97 " />
+<polyline fill="none" vector-effect="none" points="294.5,899 294.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="294.5,105.02 294.5,97 " />
+<polyline fill="none" vector-effect="none" points="444.5,899 444.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="444.5,105.02 444.5,97 " />
+<polyline fill="none" vector-effect="none" points="594.5,899 594.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="594.5,105.02 594.5,97 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,36.4625,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,92.7125,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >5</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,146.337,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >10</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,202.587,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >15</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.375,0.375,0,9,224.187)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >Shaft torque (N m)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="137,899 137,97 " />
+<polyline fill="none" vector-effect="none" points="692,899 692,97 " />
+<polyline fill="none" vector-effect="none" points="137,894.337 145.02,894.337 " />
+<polyline fill="none" vector-effect="none" points="683.98,894.337 692,894.337 " />
+<polyline fill="none" vector-effect="none" points="137,801.081 145.02,801.081 " />
+<polyline fill="none" vector-effect="none" points="683.98,801.081 692,801.081 " />
+<polyline fill="none" vector-effect="none" points="137,707.826 145.02,707.826 " />
+<polyline fill="none" vector-effect="none" points="683.98,707.826 692,707.826 " />
+<polyline fill="none" vector-effect="none" points="137,614.57 145.02,614.57 " />
+<polyline fill="none" vector-effect="none" points="683.98,614.57 692,614.57 " />
+<polyline fill="none" vector-effect="none" points="137,521.314 145.02,521.314 " />
+<polyline fill="none" vector-effect="none" points="683.98,521.314 692,521.314 " />
+<polyline fill="none" vector-effect="none" points="137,428.058 145.02,428.058 " />
+<polyline fill="none" vector-effect="none" points="683.98,428.058 692,428.058 " />
+<polyline fill="none" vector-effect="none" points="137,334.802 145.02,334.802 " />
+<polyline fill="none" vector-effect="none" points="683.98,334.802 692,334.802 " />
+<polyline fill="none" vector-effect="none" points="137,241.547 145.02,241.547 " />
+<polyline fill="none" vector-effect="none" points="683.98,241.547 692,241.547 " />
+<polyline fill="none" vector-effect="none" points="137,148.291 145.02,148.291 " />
+<polyline fill="none" vector-effect="none" points="683.98,148.291 692,148.291 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,14.125,334.001)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,14.125,299.031)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,14.125,264.06)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,27.625,229.089)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,17.125,194.118)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,17.125,159.147)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,17.125,124.176)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,17.125,89.2049)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >400</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,17.125,54.234)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >500</text>
+</g>
+
+<g fill="#ededed" fill-opacity="1" stroke="none" transform="matrix(3.75e-05,0,0,3.75e-05,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M7.65e+06,970000 L7.65e+06,8.99e+06 L1.32e+07,8.99e+06 L1.32e+07,970000 L7.65e+06,970000"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,363.838,28.3953)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >OEW</text>
+</g>
+
+<g fill="url(#fillPattern25_)" stroke="none" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M765,899 L1320,899 L1320,97 L765,97 L765,899"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,345.088,356.025)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >Speed (krpm)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="765,899 1320,899 " />
+<polyline fill="none" vector-effect="none" points="765,97 1320,97 " />
+<polyline fill="none" vector-effect="none" points="772.5,899 772.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="772.5,105.02 772.5,97 " />
+<polyline fill="none" vector-effect="none" points="922.5,899 922.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="922.5,105.02 922.5,97 " />
+<polyline fill="none" vector-effect="none" points="1072.5,899 1072.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1072.5,105.02 1072.5,97 " />
+<polyline fill="none" vector-effect="none" points="1222.5,899 1222.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1222.5,105.02 1222.5,97 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,271.962,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,328.212,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >5</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,381.837,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >10</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,438.087,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >15</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="765,899 765,97 " />
+<polyline fill="none" vector-effect="none" points="1320,899 1320,97 " />
+<polyline fill="none" vector-effect="none" points="765,894.337 773.02,894.337 " />
+<polyline fill="none" vector-effect="none" points="1311.98,894.337 1320,894.337 " />
+<polyline fill="none" vector-effect="none" points="765,801.081 773.02,801.081 " />
+<polyline fill="none" vector-effect="none" points="1311.98,801.081 1320,801.081 " />
+<polyline fill="none" vector-effect="none" points="765,707.826 773.02,707.826 " />
+<polyline fill="none" vector-effect="none" points="1311.98,707.826 1320,707.826 " />
+<polyline fill="none" vector-effect="none" points="765,614.57 773.02,614.57 " />
+<polyline fill="none" vector-effect="none" points="1311.98,614.57 1320,614.57 " />
+<polyline fill="none" vector-effect="none" points="765,521.314 773.02,521.314 " />
+<polyline fill="none" vector-effect="none" points="1311.98,521.314 1320,521.314 " />
+<polyline fill="none" vector-effect="none" points="765,428.058 773.02,428.058 " />
+<polyline fill="none" vector-effect="none" points="1311.98,428.058 1320,428.058 " />
+<polyline fill="none" vector-effect="none" points="765,334.802 773.02,334.802 " />
+<polyline fill="none" vector-effect="none" points="1311.98,334.802 1320,334.802 " />
+<polyline fill="none" vector-effect="none" points="765,241.547 773.02,241.547 " />
+<polyline fill="none" vector-effect="none" points="1311.98,241.547 1320,241.547 " />
+<polyline fill="none" vector-effect="none" points="765,148.291 773.02,148.291 " />
+<polyline fill="none" vector-effect="none" points="1311.98,148.291 1320,148.291 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,249.625,334.001)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,249.625,299.031)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,249.625,264.06)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,263.125,229.089)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,252.625,194.118)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,252.625,159.147)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,252.625,124.176)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,252.625,89.2049)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >400</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,252.625,54.234)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >500</text>
+</g>
+
+<g fill="#ededed" fill-opacity="1" stroke="none" transform="matrix(3.75e-05,0,0,3.75e-05,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.394e+07,970000 L1.394e+07,8.99e+06 L1.949e+07,8.99e+06 L1.949e+07,970000 L1.394e+07,970000"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,601.401,28.3953)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >DTP</text>
+</g>
+
+<g fill="url(#fillPattern26_)" stroke="none" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1394,899 L1949,899 L1949,97 L1394,97 L1394,899"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,580.963,356.025)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+ >Speed (krpm)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="27" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="1394,899 1949,899 " />
+<polyline fill="none" vector-effect="none" points="1394,97 1949,97 " />
+<polyline fill="none" vector-effect="none" points="1401.5,899 1401.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1401.5,105.02 1401.5,97 " />
+<polyline fill="none" vector-effect="none" points="1551.5,899 1551.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1551.5,105.02 1551.5,97 " />
+<polyline fill="none" vector-effect="none" points="1701.5,899 1701.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1701.5,105.02 1701.5,97 " />
+<polyline fill="none" vector-effect="none" points="1851.5,899 1851.5,890.98 " />
+<polyline fill="none" vector-effect="none" points="1851.5,105.02 1851.5,97 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,507.837,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,564.087,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >5</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,617.712,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >10</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,673.962,344.4)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >15</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="1394,899 1394,97 " />
+<polyline fill="none" vector-effect="none" points="1949,899 1949,97 " />
+<polyline fill="none" vector-effect="none" points="1394,894.337 1402.02,894.337 " />
+<polyline fill="none" vector-effect="none" points="1940.98,894.337 1949,894.337 " />
+<polyline fill="none" vector-effect="none" points="1394,801.081 1402.02,801.081 " />
+<polyline fill="none" vector-effect="none" points="1940.98,801.081 1949,801.081 " />
+<polyline fill="none" vector-effect="none" points="1394,707.826 1402.02,707.826 " />
+<polyline fill="none" vector-effect="none" points="1940.98,707.826 1949,707.826 " />
+<polyline fill="none" vector-effect="none" points="1394,614.57 1402.02,614.57 " />
+<polyline fill="none" vector-effect="none" points="1940.98,614.57 1949,614.57 " />
+<polyline fill="none" vector-effect="none" points="1394,521.314 1402.02,521.314 " />
+<polyline fill="none" vector-effect="none" points="1940.98,521.314 1949,521.314 " />
+<polyline fill="none" vector-effect="none" points="1394,428.058 1402.02,428.058 " />
+<polyline fill="none" vector-effect="none" points="1940.98,428.058 1949,428.058 " />
+<polyline fill="none" vector-effect="none" points="1394,334.802 1402.02,334.802 " />
+<polyline fill="none" vector-effect="none" points="1940.98,334.802 1949,334.802 " />
+<polyline fill="none" vector-effect="none" points="1394,241.547 1402.02,241.547 " />
+<polyline fill="none" vector-effect="none" points="1940.98,241.547 1949,241.547 " />
+<polyline fill="none" vector-effect="none" points="1394,148.291 1402.02,148.291 " />
+<polyline fill="none" vector-effect="none" points="1940.98,148.291 1949,148.291 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,485.5,334.001)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,485.5,299.031)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,485.5,264.06)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >-100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,499,229.089)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,488.5,194.118)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >100</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,488.5,159.147)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >200</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,488.5,124.176)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >300</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,488.5,89.2049)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >400</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,488.5,54.234)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+ >500</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="1970,899 2002,899 " />
+<polyline fill="none" vector-effect="none" points="1970,97 2002,97 " />
+<polyline fill="none" vector-effect="none" points="1970,899 1970,97 " />
+<polyline fill="none" vector-effect="none" points="2002,899 2002,97 " />
+</g>
+
+<g fill="url(#fillPattern27_)" stroke="none" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1970,899 L2002,899 L2002,97 L1970,97 L1970,899"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="25" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="2002,899 2002,97 " />
+<polyline fill="none" vector-effect="none" points="2002,899 1993.98,899 " />
+<polyline fill="none" vector-effect="none" points="2002,765.333 1993.98,765.333 " />
+<polyline fill="none" vector-effect="none" points="2002,631.667 1993.98,631.667 " />
+<polyline fill="none" vector-effect="none" points="2002,498 1993.98,498 " />
+<polyline fill="none" vector-effect="none" points="2002,364.333 1993.98,364.333 " />
+<polyline fill="none" vector-effect="none" points="2002,230.667 1993.98,230.667 " />
+<polyline fill="none" vector-effect="none" points="2002,97 1993.98,97 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,335.187)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >-3</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,285.062)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >-2</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,234.938)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >-1</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,184.812)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >0</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,134.687)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >1</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,84.5625)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >2</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.375,0,0,0.375,739.36,34.4375)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >3</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.375,0.375,0,757.735,215.75)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+ >Delta eta vs Y (pp)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.33333" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.375,0,0,0.375,-15.1,-4.75)"
+font-family="Helvetica" font-size="22" font-weight="400" font-style="normal"
+>
+<polyline fill="none" vector-effect="none" points="1970,899 2002,899 " />
+<polyline fill="none" vector-effect="none" points="1970,97 2002,97 " />
+<polyline fill="none" vector-effect="none" points="1970,899 1970,97 " />
+<polyline fill="none" vector-effect="none" points="2002,899 2002,97 " />
+</g>
+</g>
+</svg>

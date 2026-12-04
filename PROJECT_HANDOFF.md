@@ -1,0 +1,61 @@
+# RM108 四拓扑交接
+
+交付分支 `codex/r2026a-topology-comparison`。P4 历史基线 `d6b59c87ace8d884b447cf0dc194ca99520d58fb`，本次任务入口 `99f52e8`。MATLAB `26.1.0.3346908 (R2026a) Update 5`。参数仓库 `guojqbq/MC_RM108_Softswitch` 固定于 `e4da21c294b4165d707ba2a1a44b4823b8e70725`。
+
+## 交付位置
+
+| 内容 | 路径 |
+| --- | --- |
+| 四 Variant 电气模型 | [PMSM_Topology_Comparison_R2026a.slx](models/PMSM_Topology_Comparison_R2026a.slx) |
+| 五 Case 定义及来源 | [four_topology_matrix.csv](config/four_topology_matrix.csv)、[assumptions.md](config/assumptions.md)、[device_library.csv](config/device_library.csv) |
+| 结果数据、八张图及可复跑工况 | [results/four_topology](results/four_topology/)、[模型验收](VALIDATION.md)、[运行日志节选](results/four_topology/execution_evidence.txt) |
+| 公司中文汇报与工程报告 | [四页 PPTX](docs/Topology_Comparison_P5_P11.pptx)、[四拓扑技术报告](docs/four_topology_report.md) |
+| 历史 P4 材料 | [P4 演示](docs/Topology_Comparison_Result.pptx)、[P4 结果](results/metrics.csv)、[历史报告](docs/technical_report.md) |
+
+## 阶段变更记录
+
+| 阶段 | 提交 | 主要文件或记录 | R2026a 调用 |
+| --- | --- | --- | --- |
+| P5 | `72d9ae2` | 顶层、固定 Delta、Case 01、DTP 自/互感、四 Variant 短仿真 | `build_model`、`run_four_topology('P5')`、`run_four_switching('smoke')` |
+| P6 | `dc97e0b` | `case02_*` 资源、电流、热约束包络 | `run_four_topology('P6')` |
+| P7 | `f9a9185` | `case03_*` 共同域和部分效率、厂商器件数据 | `run_four_topology('P7')` |
+| P8 | `0775fc3` | `case04_*` 源侧、桥侧与逐点包络匹配 | `run_four_topology('P8')` |
+| P9 | `1754a29` | `case05_*` 耐压、并联、热、BOM 和 Pareto | `run_four_topology('P9')` |
+| P10 | `bb8a0e6` | `cycle_*` 工况、积分与分项结果 | `run_four_topology('P10')` |
+| P11 | 本交接所在提交 | 模型回归、接受状态、门极事件、波形 CSV、八图、PPT 与报告 | 见下方完整运行顺序 |
+
+## 从干净工作区复现
+
+先按 [README](README.md) 检出固定参数参考副本。R2026a 启动时需能访问本机许可服务。首次 `build_model` 生成四个物理 Variant，短仿真确认每个 Variant 的电气网络可以独立求解。
+
+```matlab
+addpath('scripts');
+check_environment;
+build_model;
+run_four_topology('all');
+run_four_switching('smoke');
+run_four_switching('representative');    % 保留原始初始条件短窗试次
+run_four_switching('replay');            % 初始化转速、母线和 dq 参考后的复跑
+run_four_switching('regen_check');       % 同一 4 krpm / -70 N m 再生点
+run_four_switching('lowbus');            % 用解析最低值加约 10 V 测试 10 krpm
+run_four_switching('pilot_lowbus');      % 同目标的 4 krpm / 80 N m 代表点
+run_four_switching('sensitivity');       % OEW S1/S2 死区、L0、步长及 Delta 三次磁链
+run_four_switching('resolution','Delta');
+run_four_switching('zero_medium','OEW');
+run_four_switching('reserve_nominal');   % 初始 dq 参考额外留 14% 电压余量
+run_four_switching('reserve_lowbus');
+run_four_switching('collect');
+study_switch_events;
+plot_four_topology;
+```
+
+并行时为各 MATLAB 进程使用不同拓扑参数，例如 `run_four_switching('replay',"OEW")`。各工况独立缓存，完成后由单个进程汇总。原始 MAT、运行逐点日志和粗采样波形在本地 `results/raw/four_topology/` 或其父目录。已提交 CSV 供独立重绘与复核，P11 简明日志保留版本、工况和输出。PowerPoint 用 `MC_SLIDES_MODULES` 指向带 `@oai/artifact-tool` 的 Node.js 包目录，然后从仓库执行 `node scripts/build_four_topology_presentation.mjs`。演示稿和技术图引用已计算 CSV 与 MATLAB 图形。
+
+## 接手时需要确认的输入
+
+- RM108 高电流 dq 磁链/交叉饱和数据、零序电感和三次反电势。另需保护阈值定义、磁体温度与退磁线、机械转速上限及峰值持续时间。
+- 候选器件实际料号、可取得的特性曲线或经授权的效率与热数据。并联布局、支路寄生、双脉冲、驱动延迟、冷却、开关关断过冲和报价是最少一组电控验证输入。
+- DTP 各组匝数、线径、槽满率、完整磁热参数及允许的重绕工艺。电池实际充放电限值、母线电容 ESR、铜排和端子规格用于把桥端仿真映射到平台。
+- 车辆质量和传动/轮胎/阻力数据、正式 CLTC/WLTC 速度轨迹、可用再生与附件策略用于替代合成车辆。
+
+低压 4 krpm 代表点和高转速目标使用同一批独立的开关级仿真结果。未通过的行保留在 `switching_checks.csv`，后续可针对弱磁、死区及调制余量继续改进。项目仅用于仿真。

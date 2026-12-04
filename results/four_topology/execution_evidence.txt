@@ -1,0 +1,370 @@
+MC_OpenEnd P5-P11 execution evidence
+Selected lines from local MATLAB and PowerPoint run logs. Full local logs are under results/raw.
+
+[p5_model.log]
+VARIANT_UPDATE_OK STAR
+VARIANT_UPDATE_OK OPEN_END
+VARIANT_UPDATE_OK DUAL_THREE_PHASE
+VARIANT_UPDATE_OK DELTA
+
+[p5_dq.log]
+P5_DQ_OK 11584 envelope rows, 64 summary rows; max grid change 0.0875 Nm
+
+[p6_resource.log]
+P6_RESOURCE_OK 4344 envelope rows and 12 resource rows
+
+[p7_map.log]
+P7_MAP_OK 12728 rows, 1826 common operating points; dq balance 1.41e-10 W
+
+[p9_cost.log]
+P8_VOLTAGE_OK 594 scan rows, 29 full-envelope matches across winding/supply assumptions
+
+[p9_refinal.log]
+P9_COST_OK 12096 candidates, 429 conditional matches and 85 nondominated
+P9_BOM_BASE CAB450M12XM3, 2 parallel per location, raw index 134.90
+
+[p10_cycle.log]
+P10_CYCLE_OK 5.281 km, 0 invalid samples across four topologies
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+
+[p11_model_final.log]
+VARIANT_UPDATE_OK STAR
+VARIANT_UPDATE_OK OPEN_END
+VARIANT_UPDATE_OK DUAL_THREE_PHASE
+VARIANT_UPDATE_OK DELTA
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK smoke_Y
+SWITCH_SIM_OK smoke_Y n=59.025 Te=49.348 i0=0.0002 steady=0 balance=0
+SWITCH_UPDATE_OK smoke_Delta
+SWITCH_SIM_OK smoke_Delta n=58.681 Te=48.779 i0=0.0000 steady=0 balance=0
+SWITCH_UPDATE_OK smoke_OEW
+SWITCH_SIM_OK smoke_OEW n=58.721 Te=48.807 i0=5.4090 steady=0 balance=0
+SWITCH_UPDATE_OK smoke_DTP
+SWITCH_SIM_OK smoke_DTP n=60.165 Te=49.803 i0=0.0002 steady=0 balance=0
+
+[p11_y.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK low_heavy_Y
+SWITCH_SIM_OK low_heavy_Y n=602.880 Te=199.803 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK base_band_Y
+SWITCH_SIM_OK base_band_Y n=526.718 Te=314.788 i0=0.0002 steady=0 balance=0
+SWITCH_UPDATE_OK weak_field_Y
+SWITCH_SIM_OK weak_field_Y n=8385.376 Te=12.924 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK high_heavy_Y
+SWITCH_SIM_OK high_heavy_Y n=9643.296 Te=23.815 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK regen_Y
+SWITCH_SIM_OK regen_Y n=4001.883 Te=-69.542 i0=0.0002 steady=1 balance=1
+
+[p11_delta.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK low_heavy_Delta
+SWITCH_SIM_OK low_heavy_Delta n=604.905 Te=199.918 i0=0.0000 steady=0 balance=1
+SWITCH_UPDATE_OK base_band_Delta
+SWITCH_SIM_OK base_band_Delta n=4208.165 Te=260.083 i0=0.0000 steady=0 balance=1
+SWITCH_UPDATE_OK weak_field_Delta
+SWITCH_SIM_OK weak_field_Delta n=10008.299 Te=90.919 i0=0.0000 steady=0 balance=1
+SWITCH_UPDATE_OK high_heavy_Delta
+SWITCH_SIM_OK high_heavy_Delta n=9461.050 Te=7.793 i0=0.0000 steady=0 balance=1
+SWITCH_UPDATE_OK regen_Delta
+SWITCH_SIM_OK regen_Delta n=4001.911 Te=-69.523 i0=0.0000 steady=0 balance=1
+
+[p11_oew.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK low_heavy_OEW
+SWITCH_SIM_OK low_heavy_OEW n=603.480 Te=199.761 i0=3.7209 steady=0 balance=1
+SWITCH_UPDATE_OK base_band_OEW
+SWITCH_SIM_OK base_band_OEW n=4208.487 Te=259.996 i0=0.5406 steady=0 balance=1
+SWITCH_UPDATE_OK weak_field_OEW
+SWITCH_SIM_OK weak_field_OEW n=10008.936 Te=90.866 i0=0.2289 steady=0 balance=1
+SWITCH_UPDATE_OK high_heavy_OEW
+SWITCH_SIM_OK high_heavy_OEW n=8952.402 Te=-46.961 i0=0.2913 steady=0 balance=1
+SWITCH_UPDATE_OK regen_OEW
+SWITCH_SIM_OK regen_OEW n=4002.000 Te=-69.530 i0=0.5450 steady=0 balance=1
+
+[p11_dtp.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK low_heavy_DTP
+SWITCH_SIM_OK low_heavy_DTP n=602.870 Te=199.797 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK base_band_DTP
+SWITCH_SIM_OK base_band_DTP n=520.251 Te=314.100 i0=0.0002 steady=0 balance=0
+SWITCH_UPDATE_OK weak_field_DTP
+SWITCH_SIM_OK weak_field_DTP n=8383.853 Te=12.950 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK high_heavy_DTP
+SWITCH_SIM_OK high_heavy_DTP n=9647.259 Te=23.886 i0=0.0002 steady=0 balance=1
+SWITCH_UPDATE_OK regen_DTP
+SWITCH_SIM_OK regen_DTP n=4001.927 Te=-69.534 i0=0.0002 steady=1 balance=1
+
+[p11_replay_y.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK lowbus_Y_Y
+SWITCH_SIM_OK lowbus_Y_Y n=6134.755 Te=4.962 i0=0.0001 steady=0 balance=0
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_low_Y
+SWITCH_SIM_OK replay_low_Y n=600.082 Te=200.048 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK replay_base_Y
+SWITCH_SIM_OK replay_base_Y n=4200.101 Te=260.441 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK replay_weak_Y
+SWITCH_SIM_OK replay_weak_Y n=6120.764 Te=-4.358 i0=0.0002 steady=0 balance=0
+SWITCH_UPDATE_OK replay_high_Y
+SWITCH_SIM_OK replay_high_Y n=6852.866 Te=24.737 i0=0.0002 steady=0 balance=1
+
+[p11_replay_delta.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK delta_triplen_Delta
+SWITCH_SIM_OK delta_triplen_Delta n=4000.722 Te=80.349 i0=5.1485 steady=1 balance=1
+SWITCH_UPDATE_OK delta_no_triplen_Delta
+SWITCH_SIM_OK delta_no_triplen_Delta n=4000.738 Te=80.330 i0=0.0000 steady=1 balance=1
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK lowbus_Delta_Delta
+SWITCH_SIM_OK lowbus_Delta_Delta n=6503.907 Te=26.453 i0=0.0000 steady=0 balance=1
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_low_Delta
+SWITCH_SIM_OK replay_low_Delta n=600.580 Te=199.993 i0=0.0000 steady=1 balance=1
+SWITCH_UPDATE_OK replay_base_Delta
+SWITCH_SIM_OK replay_base_Delta n=4200.261 Te=260.470 i0=0.0000 steady=1 balance=1
+SWITCH_UPDATE_OK replay_weak_Delta
+SWITCH_SIM_OK replay_weak_Delta n=10000.028 Te=91.062 i0=0.0000 steady=1 balance=1
+SWITCH_UPDATE_OK replay_high_Delta
+SWITCH_SIM_OK replay_high_Delta n=6013.981 Te=30.142 i0=0.0000 steady=0 balance=1
+
+[p11_replay_oew.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK s1_lowbus_OEW
+SWITCH_SIM_OK s1_lowbus_OEW n=2824.524 Te=-44.340 i0=14.3162 steady=0 balance=0
+SWITCH_UPDATE_OK s2_lowbus_OEW
+SWITCH_SIM_OK s2_lowbus_OEW n=3074.005 Te=-49.702 i0=6.3525 steady=0 balance=0
+SWITCH_UPDATE_OK s2_lowbus_fine_OEW
+SWITCH_SIM_OK s2_lowbus_fine_OEW n=3081.838 Te=-49.650 i0=4.7724 steady=0 balance=0
+SWITCH_UPDATE_OK s2_lowbus_L0half_OEW
+SWITCH_SIM_OK s2_lowbus_L0half_OEW n=3069.060 Te=-49.571 i0=12.4588 steady=0 balance=0
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK lowbus_OEW_OEW
+SWITCH_SIM_OK lowbus_OEW_OEW n=5100.254 Te=-16.213 i0=15.8037 steady=0 balance=0
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_low_OEW
+SWITCH_SIM_OK replay_low_OEW n=600.188 Te=200.046 i0=3.7497 steady=1 balance=1
+SWITCH_UPDATE_OK replay_base_OEW
+SWITCH_SIM_OK replay_base_OEW n=4199.955 Te=260.451 i0=0.5404 steady=1 balance=1
+SWITCH_UPDATE_OK replay_weak_OEW
+SWITCH_SIM_OK replay_weak_OEW n=10000.384 Te=91.016 i0=0.2314 steady=1 balance=1
+SWITCH_UPDATE_OK replay_high_OEW
+SWITCH_SIM_OK replay_high_OEW n=3490.620 Te=5.914 i0=0.7350 steady=0 balance=0
+
+[p11_replay_dtp.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK lowbus_DTP_DTP
+SWITCH_SIM_OK lowbus_DTP_DTP n=6789.190 Te=36.740 i0=0.0001 steady=0 balance=1
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_low_DTP
+SWITCH_SIM_OK replay_low_DTP n=600.055 Te=200.053 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK replay_base_DTP
+SWITCH_SIM_OK replay_base_DTP n=4200.102 Te=260.433 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK replay_weak_DTP
+SWITCH_SIM_OK replay_weak_DTP n=6144.919 Te=-3.586 i0=0.0002 steady=0 balance=0
+SWITCH_UPDATE_OK replay_high_DTP
+SWITCH_SIM_OK replay_high_DTP n=6868.997 Te=25.129 i0=0.0002 steady=0 balance=1
+
+[p11_pilot_y_delta.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK pilot_lowbus_Y_Y
+SWITCH_SIM_OK pilot_lowbus_Y_Y n=4000.510 Te=80.375 i0=0.0001 steady=1 balance=1
+SWITCH_UPDATE_OK pilot_lowbus_Delta_Delta
+SWITCH_SIM_OK pilot_lowbus_Delta_Delta n=4000.847 Te=80.362 i0=0.0000 steady=1 balance=1
+
+[p11_pilot_oew_dtp.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK pilot_lowbus_OEW_OEW
+SWITCH_SIM_OK pilot_lowbus_OEW_OEW n=4000.749 Te=80.369 i0=12.9064 steady=1 balance=1
+SWITCH_UPDATE_OK pilot_lowbus_DTP_DTP
+SWITCH_SIM_OK pilot_lowbus_DTP_DTP n=4000.680 Te=80.369 i0=0.0001 steady=1 balance=1
+
+[p11_delta_resolution.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_low_fine_Delta
+SWITCH_SIM_OK replay_low_fine_Delta n=600.199 Te=200.072 i0=0.0000 steady=1 balance=1
+
+[p11_oew_midbus.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK s1_midbus_OEW
+SWITCH_SIM_OK s1_midbus_OEW n=4000.564 Te=80.367 i0=5.8853 steady=1 balance=1
+SWITCH_UPDATE_OK s2_midbus_OEW
+SWITCH_SIM_OK s2_midbus_OEW n=4000.595 Te=80.361 i0=6.2816 steady=1 balance=1
+
+[p11_regen_y_delta.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_regen_Y
+SWITCH_SIM_OK replay_regen_Y n=3999.850 Te=-69.579 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK replay_regen_Delta
+SWITCH_SIM_OK replay_regen_Delta n=3999.952 Te=-69.608 i0=0.0000 steady=1 balance=1
+
+[p11_regen_oew_dtp.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK replay_regen_OEW
+SWITCH_SIM_OK replay_regen_OEW n=3999.831 Te=-69.586 i0=0.5458 steady=1 balance=1
+SWITCH_UPDATE_OK replay_regen_DTP
+SWITCH_SIM_OK replay_regen_DTP n=3999.912 Te=-69.573 i0=0.0002 steady=1 balance=1
+
+[p11_reserve_y_dtp.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK reserve_nominal_Y
+SWITCH_SIM_OK reserve_nominal_Y n=10000.029 Te=91.036 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_high_Y
+SWITCH_SIM_OK reserve_high_Y n=11999.987 Te=131.257 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_nominal_DTP
+SWITCH_SIM_OK reserve_nominal_DTP n=10000.079 Te=91.037 i0=0.0002 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_high_DTP
+SWITCH_SIM_OK reserve_high_DTP n=11999.855 Te=131.264 i0=0.0002 steady=1 balance=1
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK reserve_lowbus_Y_Y
+SWITCH_SIM_OK reserve_lowbus_Y_Y n=10000.408 Te=90.985 i0=0.0001 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_lowbus_DTP_DTP
+SWITCH_SIM_OK reserve_lowbus_DTP_DTP n=10000.296 Te=90.992 i0=0.0001 steady=1 balance=1
+
+[p11_reserve_delta_oew.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK reserve_lowbus_Delta_Delta
+SWITCH_SIM_OK reserve_lowbus_Delta_Delta n=10000.240 Te=90.992 i0=0.0000 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_lowbus_OEW_OEW
+SWITCH_SIM_OK reserve_lowbus_OEW_OEW n=10000.433 Te=91.032 i0=6.5269 steady=1 balance=1
+
+[p11_reserve_high_delta.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK reserve_nominal_Delta
+SWITCH_SIM_OK reserve_nominal_Delta n=10000.028 Te=91.062 i0=0.0000 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_high_Delta
+SWITCH_SIM_OK reserve_high_Delta n=12000.022 Te=131.251 i0=0.0000 steady=1 balance=1
+
+[p11_reserve_high_oew.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+SWITCH_UPDATE_OK reserve_nominal_OEW
+SWITCH_SIM_OK reserve_nominal_OEW n=10000.384 Te=91.016 i0=0.2314 steady=1 balance=1
+SWITCH_UPDATE_OK reserve_high_OEW
+SWITCH_SIM_OK reserve_high_OEW n=12000.129 Te=131.248 i0=0.2002 steady=1 balance=1
+
+[p11_delivery.log]
+SWITCH_VERSION 26.1.0.3346908 (R2026a) Update 5, source e4da21c294b4165d707ba2a1a44b4823b8e70725
+LICENSE Simulink=1
+LICENSE Simscape=1
+LICENSE Power_System_Blocks=1
+LICENSE Motor_Control_Blockset=1
+    "FAIL_STEADY_SPECTRUM_POWER_OR_CURRENT"        34        46.575
+    "PASS_SMOKE"                                    4        5.4795
+    "PASS_STEADY"                                  35        47.945
+P11_EVENT_OK 69 simulations processed
+
+[p11_powerpoint.log]
+POWERPOINT_OPEN_OK slides=4
+
+[SHA-256]
+7f231ff287a2486cb7d9201acca57d576d21baddcee8b6c1d56a3b43355b47dd  models/PMSM_Topology_Comparison_R2026a.slx
+89491fcd591fc8a6bae7ce9a3a0db2e47ab98be728f38c2ac3fd5a438858cef3  docs/Topology_Comparison_P5_P11.pptx
+45daad7fc08378232a97ba3f20e519088c94e0a050eccdda85c1c0b614c48ffa  results/four_topology/switching_checks.csv
+5370e06c039c157f30656c1b735abf9ba87c03ab7d06207a132790300a0382ae  results/four_topology/switch_event_losses.csv

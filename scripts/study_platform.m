@@ -189,7 +189,8 @@ reference=valid & results.Topology=="Y" & results.Bus_V==844 & results.Turns==1 
 assert(any(reference),'An equal-performance Y reference is required for BOM normalization.');
 indices=find(reference);
 [basis,j]=min(results.DriveBOMIndex(indices));
-base=results(indices(j),:);
+refIndex=indices(j);
+base=results(refIndex,:);
 results.EqualPerformanceBOM_Y100=100*results.DriveBOMIndex/basis;
 results.EqualPerformanceLow_Y100=100*results.DriveBOMLowIndex/basis;
 results.EqualPerformanceHigh_Y100=100*results.DriveBOMHighIndex/basis;
@@ -204,7 +205,7 @@ for j=1:height(pool)
 end
 writetable(results,fullfile(outDir,'case05_candidates.csv'));
 writetable(pool(front,:),fullfile(outDir,'case05_pareto.csv'));
-writetable(results(indices(j),:),fullfile(outDir,'case05_y_reference.csv'));
+writetable(results(refIndex,:),fullfile(outDir,'case05_y_reference.csv'));
 fprintf('P9_COST_OK %d candidates, %d conditional matches and %d nondominated\n', ...
     height(results),height(pool),nnz(front));
 fprintf('P9_BOM_BASE %s, %d parallel per location, raw index %.2f\n',base.Part,base.Parallel,basis);

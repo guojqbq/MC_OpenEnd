@@ -363,8 +363,12 @@ P11_EVENT_OK 69 simulations processed
 [p11_powerpoint.log]
 POWERPOINT_OPEN_OK slides=4
 
+[Case 01 presentation revision]
+POWERPOINT_OPEN_OK slides=4 first_slide_native_charts=4
+CASE01_CHARTS_OK 4 linked embedded workbooks, 3 series per chart, 181 exact samples per series
+
 [SHA-256]
 7f231ff287a2486cb7d9201acca57d576d21baddcee8b6c1d56a3b43355b47dd  models/PMSM_Topology_Comparison_R2026a.slx
-89491fcd591fc8a6bae7ce9a3a0db2e47ab98be728f38c2ac3fd5a438858cef3  docs/Topology_Comparison_P5_P11.pptx
+3a6c5625c8e6bc47c953d64b224709f02adec3ec0246eccb6d4131c3665d96e0  docs/Topology_Comparison_P5_P11.pptx
 45daad7fc08378232a97ba3f20e519088c94e0a050eccdda85c1c0b614c48ffa  results/four_topology/switching_checks.csv
 5370e06c039c157f30656c1b735abf9ba87c03ab7d06207a132790300a0382ae  results/four_topology/switch_event_losses.csv

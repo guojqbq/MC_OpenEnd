@@ -49,7 +49,7 @@ study_switch_events;
 plot_four_topology;
 ```
 
-并行时为各 MATLAB 进程使用不同拓扑参数，例如 `run_four_switching('replay',"OEW")`。各工况独立缓存，完成后由单个进程汇总。原始 MAT、运行逐点日志和粗采样波形在本地 `results/raw/four_topology/` 或其父目录。已提交 CSV 供独立重绘与复核，P11 简明日志保留版本、工况和输出。PowerPoint 用 `MC_SLIDES_MODULES` 指向带 `@oai/artifact-tool` 的 Node.js 包目录，然后从仓库执行 `node scripts/build_four_topology_presentation.mjs`。演示稿和技术图引用已计算 CSV 与 MATLAB 图形。
+并行时为各 MATLAB 进程使用不同拓扑参数，例如 `run_four_switching('replay',"OEW")`。各工况独立缓存，完成后由单个进程汇总。原始 MAT、运行逐点日志和粗采样波形在本地 `results/raw/four_topology/` 或其父目录。已提交 CSV 供独立重绘与复核，P11 简明日志保留版本、工况和输出。重建 PowerPoint 时，将 `MC_SLIDES_MODULES`、`MC_SLIDES_PYTHON` 和 `MC_SLIDES_SKILL_DIR` 分别指向带 `@oai/artifact-tool` 的 Node.js 包目录、配套 Python 可执行文件和 Presentations 技能目录，再从仓库执行 `node scripts/build_four_topology_presentation.mjs`。第 1 页图表从 Case 01 CSV 生成并嵌入可编辑数据。
 
 ## 接手时需要确认的输入
 

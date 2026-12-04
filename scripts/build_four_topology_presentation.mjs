@@ -5,17 +5,24 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const modules = process.env.MC_SLIDES_MODULES;
-if (!modules) throw new Error('Set MC_SLIDES_MODULES to the bundled Node.js packages directory.');
+const skillDir = process.env.MC_SLIDES_SKILL_DIR;
+const python = process.env.MC_SLIDES_PYTHON;
+if (!modules || !skillDir || !python) {
+  throw new Error('Set MC_SLIDES_MODULES, MC_SLIDES_SKILL_DIR and MC_SLIDES_PYTHON to the bundled presentation runtime paths.');
+}
 process.env.RUNTIME_NODE_MODULES ??= modules;
 const resolve = createRequire(path.join(path.dirname(modules), 'resolve.cjs'));
 const { Presentation, PresentationFile } = await import(pathToFileURL(resolve.resolve('@oai/artifact-tool')).href);
+const validators = path.join(skillDir, 'container_tools');
+const { finalizePresentation, makeSpeakerNotesParagraphs } = await import(
+  pathToFileURL(path.join(validators, 'artifact_tool_utils.mjs')).href,
+);
 const evidence = path.join(root, 'results', 'four_topology');
 const draft = path.join(root, 'results', 'raw', 'four-topology-slides');
 await fs.mkdir(draft, { recursive: true });
 const deck = Presentation.create({ slideSize: { width: 1280, height: 720 } });
 const blue = '#153454';
 const quiet = '#43596D';
-const pale = '#EDF3F8';
 const font = 'Microsoft YaHei';
 const invisible = { style: 'solid', fill: 'none', width: 0 };
 const topologies = ['Y', 'Delta', 'OEW', 'DTP'];
@@ -48,27 +55,51 @@ async function picture(s, name, x, y, w, h) {
     contentType: 'image/png', alt: name, fit: 'contain', position: { left: x, top: y, width: w, height: h } });
 }
 
-function table(s, values, x, y, widths, height) {
-  const grid = s.tables.add({ rows: values.length, columns: widths.length, left: x, top: y,
-    width: widths.reduce((sum, value) => sum + value, 0), height: height * values.length,
-    columnWidths: widths, values });
-  grid.styleOptions = { headerRow: false, bandedRows: false, firstColumn: false };
-  grid.borders.assign({ style: 'solid', fill: '#CBD7E3', width: 0.7 });
-  values.forEach((row, i) => {
-    grid.rows[i].height = height;
-    row.forEach((_, j) => {
-      const cell = grid.getCell(i, j);
-      cell.fill = i === 0 ? blue : i % 2 ? pale : '#FFFFFF';
-      cell.text.style = { typeface: font, fontSize: '13pt', bold: i === 0,
-        color: i === 0 ? '#FFFFFF' : blue, alignment: j === 0 ? 'left' : 'center' };
-    });
-  });
-}
-
 async function csv(name) {
   const [head, ...rows] = (await fs.readFile(path.join(evidence, `${name}.csv`), 'utf8')).trim().split(/\r?\n/);
   const columns = head.split(',');
   return rows.map(line => Object.fromEntries(line.split(',').map((value, index) => [columns[index], value])));
+}
+
+const envelope = await csv('case01_envelope');
+const envelopeSummary = await csv('case01_summary');
+const applicationCap = '549.396';
+const commonLimits = row => row.Mode === 'S1' && row.Supply === 'shared' && row.ApplicationTorqueCap_Nm === applicationCap;
+const traceStyles = [
+  { topology: 'Y', name: 'Y / DTP', color: '#2265AD', line: 'solid' },
+  { topology: 'Delta', name: 'Δ', color: '#AE570C', line: 'dashed' },
+  { topology: 'OEW', name: 'OEW S1', color: '#087C67', line: 'solid' },
+];
+
+function trace(budget, topology) {
+  const samples = envelope.filter(row => commonLimits(row) && row.DCBudget_kW === budget && row.Topology === topology);
+  if (samples.length !== 181 || samples.some((row, index) => Number(row.Speed_rpm) !== index * 100 || row.Feasible !== '1')) {
+    throw new Error(`Incomplete shared-bus Case 01 envelope for ${topology} at ${budget} kW.`);
+  }
+  return samples;
+}
+
+function envelopeChart(slide, title, field, budget, left, top, max, majorUnit) {
+  const axisStyle = { typeface: font, fontSize: '10pt', fill: quiet };
+  const y = trace(budget, 'Y');
+  const dtp = trace(budget, 'DTP');
+  if (y.some((row, index) => row[field] !== dtp[index][field])) {
+    throw new Error(`Y and DTP no longer share the Case 01 ${field} trace at ${budget} kW.`);
+  }
+  const series = traceStyles.map(style => {
+    const samples = trace(budget, style.topology);
+    return { name: style.name, xValues: samples.map(row => Number(row.Speed_rpm) / 1000),
+      values: samples.map(row => Number(row[field])), marker: { symbol: 'none' },
+      line: { style: style.line, fill: style.color, width: 2.5 } };
+  });
+  return slide.charts.add('scatter', {
+    title, titleTextStyle: { typeface: font, fontSize: '11pt', fill: blue, bold: true },
+    position: { left, top, width: 560, height: 184 }, series, scatterOptions: { style: 'line' },
+    hasLegend: false, chartLine: invisible,
+    xAxis: { min: 0, max: 18, majorUnit: 3, textStyle: axisStyle, numberFormatCode: '0' },
+    yAxis: { min: 0, max, majorUnit, textStyle: axisStyle, numberFormatCode: '0',
+      majorGridlines: { style: 'solid', fill: '#E1E8EF', width: 0.65 } },
+  });
 }
 
 const voltage = await csv('case04_minimum');
@@ -79,14 +110,39 @@ const cycleRounded = cycle.map(row => `${Number(row.Net_kWh_per_100km).toFixed(2
 
 {
   const s = slide('RM108 四种固定拓扑的转矩与功率',
-    '844 V 共母线，0.95 线性调制裕量，735.4 A 桥臂峰值，250 kW 输入预算',
-    '来源　Case 01 常参数包络与 R2026a 四 Variant。高电流饱和、退磁及峰值持续时间待验证。',
-    ['results/four_topology/case01_envelope.csv', 'results/four_topology/p5_variant_smoke.csv', 'config/assumptions.md']);
-  await picture(s, '01_case01_envelope', 53, 173, 795, 365);
-  table(s, [['接法', '桥臂', '理想绕组电压比'], ['Y', '3', '0.577'], ['Δ', '3', '1.000'],
-    ['OEW S1', '6', '1.000'], ['DTP 每组', '6 合计', '0.577']], 862, 184, [113, 78, 151], 51);
-  text(s, 'Connection notes', 'Δ 的线电流为绕组基波电流的 √3 倍。OEW 用双桥配对，DTP 每组仍受星接电压限制。',
-    61, 565, 1156, 62, 16);
+    '两组均采用 844 V 共母线、0.95 调制系数、735.4 A 桥臂峰值和 549.396 N·m 应用转矩上限',
+    '来源　Case 01 常参数 dq 解析包络。横轴为转速（千 rpm）。高电流饱和、退磁及峰值持续时间待验证。',
+    []);
+  text(s, 'Panel heading', '250 kW 直流输入限额', 61, 157, 460, 31, 16, { bold: true });
+  text(s, 'Panel heading', '解除直流输入限额', 658, 157, 365, 31, 16, { bold: true });
+  for (const [index, style] of traceStyles.entries()) {
+    const left = [984, 1077, 1127][index];
+    s.shapes.add({ name: `Legend line ${style.name}`, geometry: 'line',
+      position: { left, top: 170, width: 21, height: 0 }, line: { style: style.line, fill: style.color, width: 2.5 } });
+    text(s, `Legend ${style.name}`, style.name, left + 27, 161, 70, 23, 10.5, { color: quiet });
+  }
+  envelopeChart(s, '轴端转矩（N·m）', 'ShaftTorque_Nm', '250', 56, 191, 600, 150);
+  envelopeChart(s, '轴端转矩（N·m）', 'ShaftTorque_Nm', 'Inf', 653, 191, 600, 150);
+  envelopeChart(s, '轴端功率（kW）', 'ShaftPower_kW', '250', 56, 375, 650, 150);
+  envelopeChart(s, '轴端功率（kW）', 'ShaftPower_kW', 'Inf', 653, 375, 650, 150);
+  const cappedPeaks = envelopeSummary.filter(row => commonLimits(row) && row.DCBudget_kW === '250')
+    .map(row => Number(row.PeakShaftPower_kW));
+  const highSpeedTorque = traceStyles.map(style => Number(trace('Inf', style.topology)[100].ShaftTorque_Nm).toFixed(0));
+  text(s, 'Input budget consequence',
+    `250 kW 限额下，峰值轴功率集中在 ${Math.min(...cappedPeaks).toFixed(1)}–${Math.max(...cappedPeaks).toFixed(1)} kW。`,
+    61, 570, 585, 32, 15, { bold: true });
+  text(s, 'Coincident curves', 'Y 与 DTP 的等效绕组电压和铜耗电流限值相同。',
+    658, 573, 556, 29, 13.5);
+  text(s, 'High speed comparison',
+    `解除限额后，10,000 rpm 轴端转矩（N·m）　Y / DTP ${highSpeedTorque[0]}　Δ ${highSpeedTorque[1]}　OEW S1 ${highSpeedTorque[2]}`,
+    61, 608, 1160, 29, 14);
+  s.speakerNotes.text = makeSpeakerNotesParagraphs({
+    cues: ['低速时应用转矩上限把曲线压在同一平台，高速时 250 kW 共用直流输入预算压缩了拓扑差异。',
+      'Y 和 DTP 的绕组电压上限与等效铜耗电流上限在此模型中相同，因此逐点共线。Y 和 Δ 各有 3 个桥臂，OEW 和 DTP 各有 6 个。Δ 的线电流为绕组电流的 √3 倍。Δ 和 OEW S1 的理想绕组电压比为 1，Y 与 DTP 每组为 1/√3。',
+      '右栏保留 549.396 N·m 应用转矩上限，仅解除直流功率限额。曲线属于常参数解析包络。'],
+    sources: ['results/four_topology/case01_envelope.csv，181 个转速采样点，Mode=S1，Supply=shared。',
+      'results/four_topology/case01_summary.csv，峰值轴功率与 10,000 rpm 转矩。', 'config/assumptions.md'],
+  });
 }
 
 {
@@ -136,7 +192,28 @@ for (const [index, page] of deck.slides.items.entries()) {
   await fs.writeFile(path.join(draft, `slide-${index + 1}.png`), new Uint8Array(await png.arrayBuffer()));
 }
 const file = path.join(root, 'docs', 'Topology_Comparison_P5_P11.pptx');
-const candidate = path.join(draft, path.basename(file));
+const runDir = await fs.mkdtemp(path.join(draft, 'case01-'));
+const candidate = path.join(runDir, 'candidate.pptx');
+const output = path.join(runDir, 'output');
+await fs.mkdir(output);
+const finalPath = path.join(output, path.basename(file));
 await (await PresentationFile.exportPptx(deck)).save(candidate);
-await fs.copyFile(candidate, file);
+const chartSources = Object.fromEntries([
+  ['轴端转矩（N·m）', '250 kW'], ['轴端转矩（N·m）', 'Inf'],
+  ['轴端功率（kW）', '250 kW'], ['轴端功率（kW）', 'Inf'],
+].map(([metric, budget], index) => [`ppt/slides/charts/chart${index + 1}.xml`,
+  `results/four_topology/case01_envelope.csv. ${metric}, DCBudget=${budget}, application cap 549.396 N·m, shared 844 V. X axis: krpm.`]));
+await finalizePresentation({ workspaceDir: draft, candidatePath: candidate, finalPath,
+  pythonExecutable: python,
+  sourcePresentationPath: file,
+  integrityValidatorPath: path.join(validators, 'inspect_presentation_package_integrity.py'),
+  layoutValidatorPath: path.join(validators, 'inspect_presentation_layout_geometry.py'),
+  layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--cover-role', 'explicit_hybrid', '--allow-cover-chart'],
+  coverExhibitRequestQuote: '这外特性怎么是一样的',
+  explicitTotalSlideCount: 4, requiredNativeChartOwnerSlides: [1],
+  fontPolicy: { basis: 'design', families: [font] },
+  materializeLiteralChartWorkbooks: true, chartSources,
+  verifyArtifactToolImport: true, receiptPath: path.join(runDir, 'validation.json'),
+});
+await fs.copyFile(finalPath, file);
 console.log(`PPTX_OK ${file}`);

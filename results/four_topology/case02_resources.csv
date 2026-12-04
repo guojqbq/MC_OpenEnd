@@ -1,0 +1,13 @@
+Topology,ResourceCase,Part,FunctionalLegs,PhysicalLegs,FunctionalSwitchPositions,ParallelPerPosition,HalfBridgePackages,DieCount,HalfBridgeAreaUnits,ActiveSiliconArea_mm2,DriverOutputs,PWMCommands,MachineCurrentSensors,SharingSensors,BridgeDCCurrentSensors,MotorTerminals,AssumedLinkCap_mF,CaseTemperature_C,EffectiveRds125_Ohm,SharingErrorAssumption,RotatingLinePeak_A,ContinuousLinePeak_A,StandstillLinePeak_A,SharingNoParallelRequired
+Y,fixed_position,CAB450M12XM3,3,3,6,1,3,30,3,NaN,6,6,3,0,1,3,2,90,0.004,0,684,495,350.4,1
+Y,six_leg_platform,CAB450M12XM3,3,6,6,2,6,60,6,NaN,12,6,3,6,1,3,2,90,0.002,0.1,1224,900,637.090909090909,0
+Y,equal_area_independent,CAB450M12XM3,3,6,6,2,6,60,6,NaN,6,6,3,6,1,3,2,90,0.002,0.1,1224,900,637.090909090909,0
+Delta,fixed_position,CAB450M12XM3,3,3,6,1,3,30,3,NaN,6,6,6,0,1,3,2,90,0.004,0,684,495,350.4,1
+Delta,six_leg_platform,CAB450M12XM3,3,6,6,2,6,60,6,NaN,12,6,6,6,1,3,2,90,0.002,0.1,1224,900,637.090909090909,0
+Delta,equal_area_independent,CAB450M12XM3,3,6,6,2,6,60,6,NaN,6,6,6,6,1,3,2,90,0.002,0.1,1224,900,637.090909090909,0
+OEW,fixed_position,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,3,0,2,6,2,90,0.004,0,720,495,350.4,1
+OEW,six_leg_platform,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,3,0,2,6,2,90,0.004,0,720,495,350.4,1
+OEW,equal_area_independent,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,3,0,2,6,2,90,0.004,0,720,495,350.4,1
+DTP,fixed_position,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,6,0,2,6,2,90,0.004,0,684,495,350.4,1
+DTP,six_leg_platform,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,6,0,2,6,2,90,0.004,0,684,495,350.4,1
+DTP,equal_area_independent,CAB450M12XM3,6,6,12,1,6,60,6,NaN,12,12,6,0,2,6,2,90,0.004,0,684,495,350.4,1

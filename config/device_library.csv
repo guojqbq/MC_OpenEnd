@@ -1,0 +1,5 @@
+Part,Rating_V,UnitsPerPackage,DiePerPosition,Continuous_A,CaseRating_C,Pulse_A,Rds25_Ohm,RdsHigh_Ohm,RdsHigh_C,RthJC_KperW,TjMax_C,Test_V,Test_A,Test_C,RGon_Ohm,RGoff_Ohm,GateSwing_V,Qg_C,Eon_J,Eoff_J,Erec_J,Diode_V,Derate,SourceVersion,SourceURL
+CAB450M12XM3,1200,2,5,438,90,900,0.0026,0.0047,175,0.094,175,600,450,125,4,0,19,1.3e-6,0.0240,0.00810,0.00090,4.2,0.85,Rev 3 2024-06,https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_CAB450M12XM3_data_sheet.pdf
+IMZA65R015M2H,650,1,1,75,100,395,0.0145,0.0237,175,0.44,175,400,64.3,25,1.8,1.8,18,79e-9,0.000082,0.000134,NaN,4.0,0.80,Rev 2.2 2024-03-05,https://www.infineon.com/assets/row/public/documents/24/49/infineon-imza65r015m2h-datasheet-en.pdf
+NTH4L018N075SC1,750,1,1,99,100,483,0.0135,0.0190,175,0.30,175,400,66,25,2.2,2.2,23,262e-9,0.000144,0.000207,0.000019,4.5,0.85,Rev 0 2024-02,https://www.onsemi.com/download/data-sheet/pdf/nth4l018n075sc1-d.pdf
+C3M0030090K,900,1,1,48,100,200,0.030,0.041,150,0.52,150,600,35,150,2.5,2.5,19,74e-9,0.000133,0.000111,NaN,4.0,0.85,Rev 07 2024-09,https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_C3M0030090K_data_sheet.pdf

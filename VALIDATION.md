@@ -50,3 +50,7 @@ calc_envelope;
 R2026a Update 5 `26.1.0.3346908`，Simulink、Simscape、Simscape Electrical 和 Motor Control Blockset 许可探测均为 1。四个顶层标签均通过 `Update Diagram` 及 0.015 s 独立 `sim`，结果见 `results/four_topology/p5_variant_smoke.csv`。该窗口用于拓扑加载检查，稳态、频谱和功率检查仍沿用 P4 门槛。
 
 `run_four_topology('P5')` 在相同 844 V 和 0.95 调制裕量下输出 11,584 行和 64 组摘要。2401 与 4801 点 Id 网格相比，250 kW 组可行掩码无差异，转矩最大变化 0.08753 N·m。原始数值见 `case01_grid_check.csv`。常参数无上限结果在大电流处是外推上界。应用限制 549.396 N·m 和 200/250/300 kW 供电边界单列，均不代表材料或持续时间的实测许可。
+
+## P6 控制器资源量化
+
+`run_four_topology('P6')` 在 R2026a 输出 4,344 个解析包络点及 12 个资源配置。固定每位置一只 CAB450M12XM3 总芯片数为 30/30/60/60。等六桥臂资源扫描将 Y、Delta 每相分给两套并联半桥，总芯片数均为 60。热筛选及 10% 均流偏差假设下，旋转工况线电流峰值上限依次为 1224/1224/720/684 A。有效芯片绝对面积、并联驱动时序、公共发射/源极寄生以及热阻实测留待确认。并联为解析候选，`SharingNoParallelRequired=0` 标明并联路径仍需验证。

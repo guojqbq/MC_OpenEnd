@@ -22,7 +22,7 @@ if paired
     now = paired_state(phase,a,b,z,dominant,others,demand,command(7));
 else
     carrier = 1-abs(2*phase-1);
-    now = command(1:6) > carrier;
+    now = command(1:6) > carrier | command(1:6) >= 1;
 end
 
 % At each actual commanded transition, turn off the old device immediately.

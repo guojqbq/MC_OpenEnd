@@ -1,12 +1,12 @@
-function rows=run_four_switching(selection,topologies,outDir)
+function rows=run_four_switching(selection,topologies,outDir,raw)
 %RUN_FOUR_SWITCHING Actual independent R2026a switch-level comparisons.
 arguments
     selection (1,1) string = "representative"
     topologies (1,:) string = ["Y","Delta","OEW","DTP"]
     outDir (1,1) string = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results','four_topology')
+    raw (1,1) string = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results','raw','four_topology')
 end
 root=fileparts(fileparts(mfilename('fullpath')));
-raw=fullfile(root,'results','raw','four_topology');
 if ~isfolder(raw), mkdir(raw); end
 if ~isfolder(outDir), mkdir(outDir); end
 names=["Y","Delta","OEW","DTP"];

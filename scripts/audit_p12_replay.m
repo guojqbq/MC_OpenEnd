@@ -48,4 +48,32 @@ for k=1:numel(names)
         'BudgetedCycle_kWh_per_100km','UnbudgetedCycle_kWh_per_100km'})]; %#ok<AGROW>
 end
 writetable(rows,fullfile(outDir,'efficiency_budget_checks.csv'));
+
+reference=readtable(fullfile(historical,'p12_reference_envelope.csv'),'TextType','string');
+case01=readtable(fullfile(outDir,'case01_envelope.csv'),'TextType','string');
+case02=readtable(fullfile(outDir,'case02_envelope_unlimited.csv'),'TextType','string');
+case01=case01(case01.Mode=="S1" & case01.Supply=="shared" & case01.ApplicationTorqueCap_Nm==549.396,:);
+case02=case02(case02.ResourceCase=="six_leg_platform" & case02.Duty=="peak",:);
+groups=["Case01_250kW","Case01_unlimited","Case02_six_leg_peak"];
+targets={reference.Scenario=="case01_reference" & reference.MotorInputBudget_kW==250, ...
+    reference.Scenario=="case01_reference" & isinf(reference.MotorInputBudget_kW), ...
+    reference.Scenario=="case02_raw_upper_bound"};
+replays={case01(case01.DCBudget_kW==250,:),case01(isinf(case01.DCBudget_kW),:),case02};
+tolerance=[0.01,0.10,0.35];
+compare=table;
+for k=1:3
+    A=reference(targets{k},:);
+    B=replays{k};
+    fields={'Topology','Speed_rpm'};
+    [found,j]=ismember(A(:,fields),B(:,fields),'rows');
+    assert(all(found) && height(A)==height(B));
+    B=B(j,:);
+    fit=A.Feasible & B.Feasible;
+    masks=nnz(xor(A.Feasible,B.Feasible));
+    difference=max(abs(A.ShaftTorque_Nm(fit)-B.ShaftTorque_Nm(fit)));
+    compare=[compare;table(groups(k),height(A),masks,difference,tolerance(k), ...
+        masks==0 && difference<=tolerance(k),'VariableNames', ...
+        {'Group','Rows','MaskChanges','MaxTorqueDelta_Nm','Tolerance_Nm','Pass'})]; %#ok<AGROW>
+end
+writetable(compare,fullfile(outDir,'independent_envelope_checks.csv'));
 end

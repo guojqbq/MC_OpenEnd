@@ -11,6 +11,7 @@ codegen/
 
 # Simulink simulation artifacts to regenerate (keep curated results/metrics.csv and figures when useful)
 results/raw/
+results/*/raw/
 results/*.mat
 results/**/*.mat
 *.log

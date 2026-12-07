@@ -10,6 +10,12 @@ set_param(model,'SolverType','Variable-step','Solver','ode23t', ...
     'StopTime','P.t_stop','SaveOutput','off','SaveTime','off', ...
     'ReturnWorkspaceOutputs','on');
 openEnd = topology==2;
+adaptive = openEnd && P.mode==3;
+bypass = adaptive && isfield(P,'bypassRequest');
+if adaptive
+    assert(P.supply==1,'Dynamic allocation uses a common DC link.');
+    assert(isfield(P,'starOewSchedule'),'Provide the time, request, alpha and star permit schedule.');
+end
 dual = topology==3;
 delta = topology==4;
 bridges = 1+double(openEnd || dual);
@@ -214,7 +220,12 @@ for k=1:6
     if k<=phases, source=sprintf('ReadPhase%d/1',k); end
     connect(source,sprintf('PhaseCurrent/%d',k));
 end
-chart('FOC',fileread(which('drive_control')),[445 630]);
+if bypass
+    [contactCurrent,contactVoltage]=build_bypass_network();
+end
+code=fileread(which('drive_control'));
+if adaptive, code=[code newline fileread(which('star_oew_duties'))]; end
+chart('FOC',code,[445 630]);
 set_rate('FOC','P.Ts_ctrl');
 feedbacks = {'PhaseCurrent','Speed','Angle','ReadDCVoltage'};
 for k = 1:numel(feedbacks)
@@ -242,10 +253,35 @@ connect('SampleAngle/1','FOC/3');
 connect('Profile/1','FOC/4');
 connect('Profile/2','FOC/5');
 connect('SampleReadDCVoltage/1','FOC/6');
-constant('ControlSettings',sprintf(['[%d P.mode P.Ts_ctrl P.p P.Rs P.Ld P.Lq P.psi_f ' ...
-    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain P.studyIdRef_A P.studyIqRef_A]'], ...
-    topology),[355 835]);
+controlPeriod='P.Ts_ctrl';
+if adaptive, controlPeriod='P.Tpwm'; end
+constant('ControlSettings',sprintf(['[%d P.mode %s P.p P.Rs P.Ld P.Lq P.psi_f ' ...
+    'P.L0 P.I_max_pk P.wc_i P.J P.B pi/6 P.m_max P.w_speed P.angle_lead_cycles/P.fsw P.weaken_gain P.studyIdRef_A P.studyIqRef_A ' ...
+    'ceil(P.deadtime/P.Ts_sim)*P.Ts_sim P.starOewDeadtimeCompGain]'], ...
+    topology,controlPeriod),[355 835]);
 connect('ControlSettings/1','FOC/7');
+if adaptive
+    block('simulink/Sources/From Workspace','TopologyRequest',[115 920], ...
+        'VariableName','P.starOewSchedule','Interpolate','off', ...
+        'OutputAfterFinalValue','Holding final value','SampleTime','P.Tpwm');
+    block('simulink/Signal Routing/Demux','TopologyInputs',[245 900],'Outputs','3');
+    connect('TopologyRequest/1','TopologyInputs/1');
+    chart('TopologySupervisor',fileread(which('star_oew_supervisor')),[350 960]);
+    set_rate('TopologySupervisor','P.Tpwm');
+    constant('TopologySettings','[P.Tpwm P.starOewRamp_s P.starOewDwell_s P.starOewInitialOpen]',[245 970]);
+    for k=1:3
+        connect(sprintf('TopologyInputs/%d',k),sprintf('TopologySupervisor/%d',k));
+    end
+    connect('TopologySettings/1','TopologySupervisor/4');
+    connect('TopologySupervisor/1','FOC/8');
+    set_rate('FOC','P.Tpwm');
+    for k=1:numel(feedbacks)
+        set_param([model '/Sample' feedbacks{k}],'SampleTime','P.Tpwm');
+    end
+else
+    constant('VoltageDistribution','[0.5;0;3]',[355 870]);
+    connect('VoltageDistribution/1','FOC/8');
+end
 
 chart('PWM',fileread(which('drive_pwm')),[575 620]);
 set_rate('PWM','P.Ts_sim');
@@ -253,14 +289,25 @@ connect('FOC/1','PWM/1');
 connect('Clock/1','PWM/2');
 constant('CarrierFrequency','P.fsw',[455 800]);
 constant('DeadTime','P.deadtime',[455 845]);
-constant('PairedStates',sprintf('%d && P.mode>0',openEnd),[455 890]);
+constant('PairedStates',sprintf('%d && (P.mode==1 || P.mode==2)',openEnd),[455 890]);
 constant('SwitchingStep','P.Ts_sim',[455 935]);
 connect('CarrierFrequency/1','PWM/3');
 connect('DeadTime/1','PWM/4');
 connect('PairedStates/1','PWM/5');
 connect('SwitchingStep/1','PWM/6');
 block('simulink/Signal Routing/Demux','GateVector',[670 590],'Outputs','12');
-connect('PWM/1','GateVector/1');
+gateSignal='PWM/1';
+if bypass
+    chart('BypassGates',sprintf(['function g=interlock(pwm,permission,state)\n' ...
+        'g=pwm;\nif ~permission, g(7:12)=0; end\n' ...
+        'if state==1 || state==3, g(1:6)=0; end\nend\n']),[630 740]);
+    set_rate('BypassGates','P.Ts_sim');
+    connect('PWM/1','BypassGates/1');
+    connect('ContactPermission/2','BypassGates/2');
+    connect('ContactPermission/3','BypassGates/3');
+    gateSignal='BypassGates/1';
+end
+connect(gateSignal,'GateVector/1');
 for k=1:6*bridges
     connect(sprintf('GateVector/%d',k),sprintf('Gate%d/1',k));
 end
@@ -271,8 +318,15 @@ end
 
 % A fixed-rate sampling grid is used by both the FFT and all time averages.
 signals = {'PhaseCurrent/1','iabc'; 'Speed/1','wm'; 'Angle/1','theta'; ...
-    'FOC/2','dq'; 'PWM/1','gates'; 'Profile/1','speed_ref'; ...
+    'FOC/2','dq'; gateSignal,'gates'; 'Profile/1','speed_ref'; ...
     'Profile/2','load_ref'; 'ReadDCVoltage/1','bus'};
+if adaptive
+    signals(end+1:end+2,:)={'TopologySupervisor/1','distribution';'FOC/1','pole_command'};
+end
+if bypass
+    signals(end+1:end+4,:)={contactCurrent,'bypass_i';contactVoltage,'bypass_v'; ...
+        'ContactPermission/1','bypass_closed';'ContactPermission/3','bypass_state'};
+end
 if separate, signals(end+1,:)={'ReadIsoVoltage/1','bus2'}; end
 for k=1:3*bridges
     signals(end+1,:) = {sprintf('ReadPole%d/1',k),sprintf('pole%d',k)}; %#ok<AGROW>
@@ -294,6 +348,45 @@ for k=1:size(signals,1)
         'VariableName',var,'SaveFormat','Timeseries','SampleTime','P.Ts_sim');
     connect(signals{k,1},['Log_' var '/1']);
 end
+
+    function [iSignal,vSignal]=build_bypass_network()
+        block('simulink/Signal Routing/Mux','ContactCurrent',[330 1050],'Inputs','3');
+        block('simulink/Signal Routing/Mux','ContactVoltage',[330 1120],'Inputs','3');
+        block('nesl_utility/Simulink-PS Converter','ContactActuator',[420 1040]);
+        for phase=1:3
+            relay=sprintf('Contact%d',phase);
+            sensor=sprintf('ContactCurrent%d',phase);
+            vSensor=sprintf('ContactVoltage%d',phase);
+            block('fl_lib/Electrical/Electrical Elements/Switch',relay,[820 550+55*phase], ...
+                'R_closed','P.bypassResistance_Ohm','G_open','1e-8');
+            current(sensor,sprintf('Bridge2/LConn%d',phase+1),[735 560+55*phase]);
+            wire([sensor '/RConn2'],[relay '/LConn1']);
+            wire('ContactActuator/RConn1',[relay '/RConn1']);
+            if phase>1, wire([relay '/RConn2'],'Contact1/RConn2'); end
+            voltage(vSensor,[relay '/LConn1'],[relay '/RConn2'],[905 560+55*phase]);
+            connect(['Read' sensor '/1'],sprintf('ContactCurrent/%d',phase));
+            connect(['Read' vSensor '/1'],sprintf('ContactVoltage/%d',phase));
+        end
+        block([electrical 'Passive/Resistor'],'FloatingBypassNeutral',[890 805],'R','1e10');
+        wire('Contact1/RConn2','FloatingBypassNeutral/LConn1');
+        wire('DC_Reference/LConn1','FloatingBypassNeutral/RConn1');
+        block('simulink/Sources/From Workspace','BypassRequest',[170 1040], ...
+            'VariableName','P.bypassRequest','Interpolate','off', ...
+            'OutputAfterFinalValue','Holding final value','SampleTime','P.Tpwm');
+        chart('ContactPermission',fileread(which('star_oew_bypass')), [465 1110]);
+        set_rate('ContactPermission','P.Tpwm');
+        connect('BypassRequest/1','ContactPermission/1');
+        iSignal='ContactCurrent/1'; vSignal='ContactVoltage/1';
+        measurements={'PhaseCurrent/1',iSignal,vSignal};
+        for index=1:numel(measurements)
+            delay=sprintf('BypassFeedback%d',index);
+            block('simulink/Discrete/Unit Delay',delay,[385 1060+35*index], ...
+                'SampleTime','P.Tpwm');
+            connect(measurements{index},[delay '/1']);
+            connect([delay '/1'],sprintf('ContactPermission/%d',index+1));
+        end
+        connect('ContactPermission/1','ContactActuator/1');
+    end
 
     function block(lib,name,xy,varargin)
         add_block(lib,[model '/' name],'Position',[xy xy+[35 27]],varargin{:});

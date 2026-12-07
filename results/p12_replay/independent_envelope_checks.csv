@@ -1,0 +1,4 @@
+Group,Rows,MaskChanges,MaxTorqueDelta_Nm,Tolerance_Nm,Pass
+Case01_250kW,724,0,0.00715489230299227,0.01,1
+Case01_unlimited,724,0,0.0924991645359796,0.1,1
+Case02_six_leg_peak,724,0,0.31602340704012,0.35,1

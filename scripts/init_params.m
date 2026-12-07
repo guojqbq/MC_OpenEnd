@@ -89,6 +89,7 @@ P.studyIdRef_A = NaN;     % Optional steady dq reference for study fixtures.
 P.studyIqRef_A = NaN;
 P.studyInitialTorque_Nm = 0;
 P.studyLoadRamp_s = 0;
+P.starOewDeadtimeCompGain = 0; % Keep the uncompensated reference case.
 
 if nargin > 0 && isstruct(varargin{1})
     f = fieldnames(varargin{1});

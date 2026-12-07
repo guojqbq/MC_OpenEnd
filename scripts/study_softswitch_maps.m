@@ -50,7 +50,10 @@ S_OEW = dq_operating_points(M_OEW, rpm, Iline_max, inf, M_OEW.PeakCopperCurrent,
 S_S2  = dq_operating_points(M_S2,  rpm, Iline_max, inf, M_S2.PeakCopperCurrent,  torque, "current", 1201);
 
 % 2. Evaluate the core modes (Homogeneous SiC+SiC baseline: CAB450M12XM3)
-optsBase = struct('R_bypass', 0.5e-3, 'P_coil', 0, 's1_edge_factor', 4/6, 'dpwm_enable', true, 'Tc_C', 90, 'm_max', P.m_max);
+%    Keep SVPWM on INV1 across baseline modes (dpwm_enable = false) for pure
+%    topology/clamping attribution, and evaluate DPWM-enhanced OptimizedOEW separately.
+optsBase = struct('R_bypass', 0.5e-3, 'P_coil', 0, 's1_edge_factor', 4/6, 'dpwm_enable', false, 'Tc_C', 90, 'm_max', P.m_max);
+optsDPWM = optsBase; optsDPWM.dpwm_enable = true;
 
 modes = { ...
     "PhysicalStar",   S_Y,   M_Y,   D_sic, D_sic, optsBase; ...
@@ -81,11 +84,14 @@ end
 
 % 3. Optimized OEW: search optimal voltage allocation alpha*(n,T) in [alpha_min, alpha_max]
 %    minimizing total loss subject to linear bridge voltage & Tj <= 150 C constraints!
+%    Use optsDPWM for OptimizedOEW's dual-bridge coordinated clamping/DPWM, while
+%    comparing apples-to-apples SVPWM clamping at alpha=1 inside solve_optimized_oew.
 Vy_lim = P.m_max * Vdc / sqrt(3);
 [T_OptOEW, alphaOpt_SiC] = solve_optimized_oew("OptimizedOEW", "SiC_SiC", rpm, torque, S_Y, S_OEW, M_Y, M_OEW, D_sic, D_sic, Vdc, fsw, deadtime, optsBase, Vy_lim);
+[T_OptOEW_DPWM, ~] = solve_optimized_oew("OptimizedOEW_DPWM", "SiC_SiC", rpm, torque, S_Y, S_OEW, M_Y, M_OEW, D_sic, D_sic, Vdc, fsw, deadtime, optsDPWM, Vy_lim);
 mapTables.OptimizedOEW = T_OptOEW;
-allRows = [allRows; T_OptOEW];
-summaryRows = [summaryRows; summarize_mode(T_OptOEW, "SiC_SiC")];
+allRows = [allRows; T_OptOEW; T_OptOEW_DPWM];
+summaryRows = [summaryRows; summarize_mode(T_OptOEW, "SiC_SiC"); summarize_mode(T_OptOEW_DPWM, "SiC_SiC")];
 
 % 4. Dynamic Switching Modes (Phase 1 Electronic & Phase 2 Mechanical Bypass)
 %    Phase 1 DynSwitch_Electronic: picks min total loss between ElectronicStar & OptimizedOEW
@@ -191,12 +197,12 @@ hybGrid = table(rpm, torque, T_eStar_hyb.TotalLoss_W, T_mStar_hyb.TotalLoss_W, .
     T_fOEW_hyb.TotalLoss_W, T_DynElec_hyb.TotalLoss_W, T_DynMech_hyb.TotalLoss_W, ...
     T_eStar_hyb.Eta_pct, T_mStar_hyb.Eta_pct, T_fOEW_hyb.Eta_pct, ...
     T_DynElec_hyb.Eta_pct, T_DynMech_hyb.Eta_pct, alphaOpt_hyb, ...
-    T_DynElec_hyb.Feasible, T_DynMech_hyb.Feasible, ...
+    T_eStar_hyb.Feasible, T_DynElec_hyb.Feasible, T_DynMech_hyb.Feasible, ...
     'VariableNames', {'Speed_rpm','Torque_Nm','Loss_ElecStar_W','Loss_MechStar_W', ...
     'Loss_FixedOEW_W','Loss_DynElec_W','Loss_DynMech_W', ...
     'Eta_ElecStar_pct','Eta_MechStar_pct','Eta_FixedOEW_pct', ...
     'Eta_DynElec_pct','Eta_DynMech_pct','AlphaOpt_Hyb', ...
-    'Feasible_DynElec','Feasible_DynMech'});
+    'Feasible_Star','Feasible_DynElec','Feasible_DynMech'});
 writetable(hybGrid, fullfile(outDir, 'p14_hybrid_sic_igbt_map.csv'));
 
 fprintf('P14_MAPS_OK: %d total rows across %d modes.\n', height(allRows), numel(uModes));

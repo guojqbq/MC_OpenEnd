@@ -1,0 +1,5 @@
+Cycle,Mode,MaxCycleRPM,MaxCycleTorque_Nm,RawSwitchCount,HysteresisSwitchCount,StarTimeShare_pct,OEWTimeShare_pct
+Cycle_A_P10_Common,DynSwitch_Electronic,7398.21805778732,86.1692779013094,0,0,100,0
+Cycle_A_P10_Common,DynSwitch_MechBypass,7398.21805778732,86.1692779013094,0,0,100,0
+Cycle_B_Highway_Dyn,DynSwitch_Electronic,11625.7712336658,78.9677865372952,4,2,59.567387687188,40.432612312812
+Cycle_B_Highway_Dyn,DynSwitch_MechBypass,11625.7712336658,78.9677865372952,4,2,59.567387687188,40.432612312812

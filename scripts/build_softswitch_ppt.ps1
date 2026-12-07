@@ -159,16 +159,17 @@ try {
             $nC = $tDef.rows[0].Count
             $tShape = $slide.Shapes.AddTable($nR, $nC, [float]$tDef.x, [float]$tDef.y, [float]$tDef.w, [float]$tDef.h)
             $tbl = $tShape.Table
+            $rowH = [Math]::Max(16.0, [float]$tDef.h / $nR)
             for ($r = 1; $r -le $nR; $r++) {
                 for ($c = 1; $c -le $nC; $c++) {
                     $cell = $tbl.Cell($r, $c)
                     $cell.Shape.TextFrame.TextRange.Text = [string]$tDef.rows[$r - 1][$c - 1]
                     $cell.Shape.TextFrame.TextRange.Font.Name = $fontName
                     $cell.Shape.TextFrame.TextRange.Font.Size = [float]$tDef.fontSize
-                    $cell.Shape.TextFrame.MarginLeft = 4
-                    $cell.Shape.TextFrame.MarginRight = 4
-                    $cell.Shape.TextFrame.MarginTop = 2
-                    $cell.Shape.TextFrame.MarginBottom = 2
+                    $cell.Shape.TextFrame.MarginLeft = 3
+                    $cell.Shape.TextFrame.MarginRight = 3
+                    $cell.Shape.TextFrame.MarginTop = 1
+                    $cell.Shape.TextFrame.MarginBottom = 1
                     $cell.Shape.Fill.Solid()
                     if ($r -eq 1) {
                         $cell.Shape.Fill.ForeColor.RGB = $colNavy
@@ -182,6 +183,9 @@ try {
                         $cell.Shape.TextFrame.TextRange.Font.Color.RGB = $colDark
                     }
                 }
+            }
+            for ($r = 1; $r -le $nR; $r++) {
+                $tbl.Rows.Item($r).Height = $rowH
             }
         }
 

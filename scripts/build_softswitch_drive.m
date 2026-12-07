@@ -147,9 +147,10 @@ end
 
 %% 5. Phase 2 Mechanical Neutral Bypass (K_bypass_a/b/c + Contact Sensors)
 if hasBypass
-    % Common floating mechanical star neutral node with high-Z reference to DC-
+    % Common floating mechanical star neutral node referenced via 1 MOhm to INV2 floating rail
+    % so open-contact recovery voltage reflects true contact stress rather than ground offset.
     block([electrical 'Passive/Resistor'], 'MechNeutralRef', [830 520], 'R', 'P.Riso2_ohm');
-    wire('DC_Reference/LConn1', 'MechNeutralRef/RConn1');
+    wire('K_dc_N/RConn2', 'MechNeutralRef/RConn1');
     for leg = 1:3
         x = 640 + 65*(leg - 1);
         kName = sprintf('K_bypass_%d', leg);

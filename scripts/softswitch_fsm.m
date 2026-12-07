@@ -29,10 +29,11 @@ tZcsTimeout   = cfg(8);
 initState     = cfg(9);
 oewUseS1      = cfg(10) > 0.5;
 
-persistent st timer alphaVal kDc kBp
+persistent st timer alphaVal kDc kBp prevIabc
 if isempty(st)
     st = initState;
     timer = 0;
+    prevIabc = iabc;
     if st == 7
         alphaVal = alphaTarget;
         kDc = 1;
@@ -48,6 +49,11 @@ if isempty(st)
         kBp = zeros(3, 1);
     end
 end
+
+% Exact 1-tick delay compensation: iNow approximates true instantaneous current at this tick
+diTick = iabc - prevIabc;
+iNow = iabc + diTick;
+prevIabc = iabc;
 
 timer = timer + Ts;
 inv2Mode = 1; % default clamp
@@ -86,15 +92,21 @@ switch st
             timer = 0;
         end
 
-    case 4 % ZCS_OPEN_BYPASS (open mechanical neutral contacts at ZCS / ZVS)
+    case 4 % ZCS_OPEN_BYPASS (open mechanical neutral contacts at exact closest zero-crossing tick)
         alphaVal = 1.0;
         kDc = 0;
         inv2Mode = 1;
         if zcsPhaseMode
-            % Open each phase pole as its current crosses near zero (or at timeout under ZVS clamp)
+            % Open each phase pole on the exact control tick closest to zero crossing.
+            % Once two poles are open, the 3rd pole carries strictly 0 A by KCL -> open immediately!
             for ph = 1:3
-                if kBp(ph) > 0.5 && (abs(iabc(ph)) <= iZcsThresh || timer >= tZcsTimeout)
-                    kBp(ph) = 0;
+                if kBp(ph) > 0.5
+                    % Closest discrete tick to zero crossing has |iNow| <= 0.5*|diTick|
+                    closestTick = abs(iNow(ph)) <= max(iZcsThresh, 0.55 * abs(diTick(ph)));
+                    lastPoleZero = (sum(kBp) <= 1.5);
+                    if closestTick || lastPoleZero || (timer >= tZcsTimeout)
+                        kBp(ph) = 0;
+                    end
                 end
             end
         else

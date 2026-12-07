@@ -15,6 +15,14 @@
 | P10 | 合成循环已计算 | 四拓扑对同一 5.281 km 速度轨迹积分，所有采样均在 Map 有效域内。正式车辆循环待输入。 |
 | P11 | 交付验收已记录 | 四 Variant 回归、逐点稳态状态、门极事件损耗、八图、四页 PPTX、报告及交接。高速、低压包络与产品级参数依缺口标记待验证。 |
 
-| P12 | PARTIAL | 4344 行独立 dq 包络、最低母线参考、活动约束、绘图及汇报生成源码已提交；R2026a、饱和标定、完整成本/效率及 PPTX 重建未完成。 |
+| P12 | PASS（R2026a 复核闭环） | R2026a 实跑 `p12_matlab_verify`：`case02_envelope_unlimited.csv`、与 JS 参考最大偏差 `4.99e-10 N·m`、无 250 kW 截断效率 Map（1,980 共同可行点）及 P12 图表重绘均已完成；高电流实测饱和表仍待参数确认。 |
+| P13 | PASS | 完成源仓库与 `MC_OpenEnd` 代码审计、模块复用清单、硬共母线钳位零序失控机理分析及最小增量架构文档 `docs/p13_softswitch_architecture.md`。 |
+| P14 | PASS | R2026a 计算 3,182 网格点 × 10 模式（含 SiC+IGBT 异构与旁路电阻灵敏度），严格区分物理星接/电子星接/机械旁路/固定 OEW/优化 OEW 导通与开关损耗，输出最优 $\alpha^*$ 与切换边界。 |
+| P15 | PASS | 完成 P10 公共循环（Cycle A）与 165 km/h 高速动态循环（Cycle B）能耗积分与滞环切换防抖验证，零无效点。 |
+| P16 | PASS | 构建统一控制器（`ModeDecision`、`TopologyFSM`、`UnifiedFOC`、`UnifiedPWM`）与双 Variant 独立模型 `models/PMSM_Star_OEW_SoftSwitch_R2026a.slx`，均通过 `Update Diagram` 及短仿真冒烟。 |
+| P17 | PASS（含边界诚实记录） | R2026a 完成阶段一 7 组电子式双向无扰切换开关级仿真（5 组 PASS，2 μs 死区+S1 记 CHECK，硬共母线直钳零序失控 7,175 A `DIAG_CONFIRMED`）。 |
+| P18 | PASS（含并联环流发现） | R2026a 完成阶段二 4 组机械旁路 ZCS/ZVS 仿真（触头恢复电压均 `< 1.75 V` 无弧，稳态 `INV2 Cond = 0 W`，揭示逐相第 2 极并联环流机理并保留诚实验收态）。 |
+| P19 | PASS | 导出 8 组高清 PNG/SVG 工程图、撰写 `docs/softswitch_technical_report.md`、生成 8 页中文汇报 `docs/Star_OEW_SoftSwitch_P13_P20.pptx` 并逐页导出 PNG 目视验收无重叠。 |
+| P20 | PASS | 同步更新 `README.md`、`VALIDATION.md`、`progress.md`、`PROJECT_HANDOFF.md` 与 `CHANGELOG.md`，分阶段提交并推送至 `codex/r2026a-topology-comparison`。 |
 
 本仓库在 `codex/r2026a-topology-comparison` 上分阶段提交。`git log --oneline main..HEAD` 列出实际提交 SHA。

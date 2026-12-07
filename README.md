@@ -9,6 +9,23 @@
 
 P5–P11 交付见 [四拓扑技术报告](docs/four_topology_report.md)、[四页中文汇报](docs/Topology_Comparison_P5_P11.pptx)、[交接与复现](PROJECT_HANDOFF.md) 和 [四拓扑结果](results/four_topology/)。Case 04 母线是常参数解析匹配值，实际低压开关验收以逐点记录为准。
 
+### P12 复核与 P13–P20 星接—开绕组动态软切换研究（最新交付）
+
+在完整保留固定四拓扑模型与 P0–P11 历史数据的前提下，新增：
+- **独立软切换模型**：[`models/PMSM_Star_OEW_SoftSwitch_R2026a.slx`](models/PMSM_Star_OEW_SoftSwitch_R2026a.slx)（内置 `PHASE1_ELECTRONIC` 电子式 INV2 钳位与 `PHASE2_MECH_BYPASS` 机械旁路 ZCS/ZVS 双 Variant）；
+- **技术报告与汇报**：[P13 架构与增量设计](docs/p13_softswitch_architecture.md)、[P12–P20 动态软切换技术报告](docs/softswitch_technical_report.md)、[8 页中文技术汇报 PPT](docs/Star_OEW_SoftSwitch_P13_P20.pptx) 与 [变更记录](CHANGELOG.md)；
+- **全量数据与图表**：[`results/softswitch/`](results/softswitch/)（五模式效率 Map、最优分配系数 $\alpha^*$、最优切换边界、双循环能耗、11 组开关级波形与验收表、8 组高清 PNG/SVG 图）。
+
+```matlab
+addpath('scripts')
+p12_matlab_verify              % P12 R2026a 外特性与无功率上限效率 Map 复核
+study_softswitch_maps          % P14 五模式损耗分解、最优 alpha* 与效率 Map
+study_softswitch_cycle         % P15 双驾驶循环能耗与滞环切换统计
+build_softswitch_model         % P16 构建并冒烟验证双 Variant 软切换 SLX
+run_softswitch_sim('all')      % P17-P18 阶段一电子式 + 阶段二机械旁路开关级仿真
+plot_softswitch_results        % P19 导出 8 组 PNG/SVG 工程图
+```
+
 **最新 Claude Agent 完整主指令：** [docs/AGENT_FULL_TASK.md](docs/AGENT_FULL_TASK.md)
 
 **早期工程细化指令（补充参考）：** [`docs/Claude_Agent_任务指令_R2026a.md`](docs/Claude_Agent_%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4_R2026a.md)

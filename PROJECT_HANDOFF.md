@@ -70,3 +70,36 @@ node scripts/p12_voltage_reference.mjs
 ````
 
 本机 R2026a 环境应先核验原 P5–P11 基线，再运行 `run_four_topology('P6')` 生成独立的 `case02_envelope_unlimited.csv` 和 245 kW 对照，按 `docs/AGENT_FULL_TASK.md` 第9节完成可信饱和/热/保护数据审核、新目标持续包络及 P7–P10 联动计算、四拓扑边界附近的开关级验收。先备份历史结果；不要把常参数原始上界用于产品指标。参考脚本输出 p12_reference_envelope/summary、p12_voltage_reference_summary/detail；对比 SVG 已提交。完成本机复核后运行 `plot_four_topology` 与现有 PPT 生成器，实际打开检查 PPTX 再提交。历史 P11 效率/成本数据仅适用于旧 245/250 kW 目标，禁止与 P12 无输入限制性能收益混用。
+
+## P12 复核闭环与 P13–P20 星接—开绕组动态软切换交接（2026-12-07）
+
+### 新增交付物索引
+| 类别 | 路径 | 说明 |
+|---|---|---|
+| 独立软切换模型 | [PMSM_Star_OEW_SoftSwitch_R2026a.slx](models/PMSM_Star_OEW_SoftSwitch_R2026a.slx) | 双 Variant：`PHASE1_ELECTRONIC` 与 `PHASE2_MECH_BYPASS`（保留原四拓扑 SLX 不动） |
+| 核心控制与仿真脚本 | `scripts/p12_matlab_verify.m`、`softswitch_loss_model.m`、`study_softswitch_maps.m`、`study_softswitch_cycle.m`、`softswitch_decision.m`、`softswitch_fsm.m`、`softswitch_control.m`、`softswitch_pwm.m`、`build_softswitch_drive.m`、`build_softswitch_model.m`、`run_softswitch_sim.m`、`plot_softswitch_results.m` | 全链路 MATLAB R2026a 自动化建模、仿真、损耗分析与绘图 |
+| 汇报生成脚本 | `scripts/generate_softswitch_ppt_spec.py`、`scripts/build_softswitch_ppt.ps1` | 直接读取实测 CSV 生成 JSON 并通过 PowerPoint COM 导出 PPTX 及逐页预览图 |
+| 数据与波形 | [results/softswitch/](results/softswitch/) | 效率 Map、切换边界、循环能耗、P17/P18 验收表、11 组波形 CSV 及 8 组高清 PNG/SVG 图 |
+| 技术文档与 PPT | [P13 架构设计](docs/p13_softswitch_architecture.md)、[P12–P20 技术报告](docs/softswitch_technical_report.md)、[8 页中文汇报 PPT](docs/Star_OEW_SoftSwitch_P13_P20.pptx)、[变更记录](CHANGELOG.md) | 全部指标均由实跑 CSV 生成，逐页目视校验无重叠 |
+
+### 一键复现命令（MATLAB R2026a）
+```matlab
+addpath('scripts');
+p12_matlab_verify;          % P12 复核 + 无功率上限效率 Map + 四拓扑重绘
+study_softswitch_maps;      % P14 五模式损耗、最优 alpha*、切换边界与效率 Map
+study_softswitch_cycle;     % P15 双驾驶循环能耗与滞环统计
+build_softswitch_model;     % P16 构建并验证双 Variant 软切换模型
+run_softswitch_sim('all');  % P17 阶段一 (7 工况) + P18 阶段二 (4 工况) 开关级仿真
+plot_softswitch_results;    % P19 生成 8 组高清 PNG/SVG 图
+```
+重建汇报 PPT（PowerShell）：
+```powershell
+python scripts/generate_softswitch_ppt_spec.py
+powershell -ExecutionPolicy Bypass -File scripts/build_softswitch_ppt.ps1 -ContentJsonPath results/raw/softswitch/ppt_content_p13_p20.json -OutputPptxPath docs/Star_OEW_SoftSwitch_P13_P20.pptx -PreviewDir results/raw/softswitch/slide_preview
+```
+
+### 后续接手需补充的实测工程输入
+- 实测 RM108 高电流饱和磁链曲面 $\psi_d(i_d,i_q), \psi_q(i_d,i_q)$、铁耗/磁体涡流损耗与零序/三次反电势参数；
+- 阶段二机械/混合旁路接触器真实动作机械时延（5–15 ms 抖动）、接触电阻老化曲线及触头粘连保护逻辑；
+- 若采用 SiC + Si IGBT 异构路线，需补充目标 1200 V IGBT 模块实测双脉冲曲线以替代当前假设灵敏度参数；
+- 正式 CLTC/WLTC 整车动力学参数及后续低压 HIL 硬件在环切换故障验证。

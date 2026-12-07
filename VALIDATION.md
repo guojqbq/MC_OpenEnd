@@ -96,4 +96,27 @@ Excel 饱和磁链曲线、IGBT 实装基准、并联均流、器件结温和采
 | P7–P10 新目标完整效率/成本及循环 | NOT-RUN | 历史数据保留，P12 新目标仅计算最低电压、铜耗与电机输入需求代理。 |
 | PPTX 重建与 PowerPoint 验证 | NOT-RUN | 已修改生成源码，原二进制仍为 P11 版本。 |
 
-独立参考计算实际在 JavaScript 执行环境运行，不是 MATLAB 仿真；完整状态 PARTIAL。
+独立参考计算实际在 JavaScript 执行环境运行，不是 MATLAB 仿真；原记录状态 PARTIAL，以下补充 R2026a 实跑闭环及 P13–P20 验证证据。
+
+## P12 R2026a 实跑闭环复核（2026-12-07）
+
+| 检查项 | 状态 | 证据 |
+|---|---|---|
+| MATLAB R2026a 环境与许可 | PASS | `26.1.0.3346908 (R2026a) Update 5`，Simulink / Simscape / Power_System_Blocks / Motor_Control_Blockset 许可均为 1。 |
+| `run_four_topology('P6')` 生成无功率上限包络 | PASS | 生成 `results/four_topology/case02_envelope_unlimited.csv`（4,344 行），保留历史 `case02_envelope.csv`。 |
+| MATLAB vs JS 独立包络交叉校验 | PASS | `results/four_topology/p12_matlab_crosscheck.csv`：Case 01 无输入限制最大转矩差 `4.99e-10 N·m`；Case 02 2401 vs 4801 网格差 `0.22–0.32 N·m`。 |
+| 受影响效率 Map 复核（解除 250 kW 人为限额） | PASS | `results/four_topology/p12_efficiency_map_uncapped.csv`（12,728 行，共同可行点由 1,826 增至 1,980；OEW 可行 2,845 点 / 518.36 kW；dq 能量残差 ≤`2.04e-10 W`）。 |
+| 四拓扑工程图 R2026a 重绘 | PASS | `plot_four_topology` 重新生成全部 Case 01/02 主图及 250/245 kW 独立预算对照图（PNG + SVG）。 |
+
+## P13–P20 星接—开绕组动态软切换与全工况效率优化验证（2026-12-07）
+
+| 阶段 | 检查项 | 状态 | R2026a 实跑证据与关键数据 |
+|---|---|---|---|
+| P13 | 代码审计、源参数一致性与回路边界设计 | PASS | 校验本地源仓库与 `.refs` `load_rm108_motor_parameters.m` 零差异；交付 `docs/p13_softswitch_architecture.md`。 |
+| P14 | 五模式精细损耗与效率 Map（3,182 网格点） | PASS | `results/softswitch/p14_mode_summary.csv`：PhysicalStar `94.344%`、ElectronicStar `94.023%`（INV2 导通 `368.5 W`、开关 `0 W`）、MechBypassStar `94.305%`（旁路 `46.1 W`）、FixedOEW_S1 `95.466%`、DynSwitch_MechBypass `95.652%`（≥95% 占比 `83.83%`；SiC+IGBT 下较 FixedOEW `+0.724 pp`）。dq 残差 ≤`2.09e-10 W`。 |
+| P15 | 双驾驶循环能耗与滞环切换防抖 | PASS | `results/softswitch/p15_cycle_energy_summary.csv`（零无效点）：Cycle A 复现 P10 `13.488 kWh/100km`，动态机械旁路较固定 OEW 节能 `-0.50%`（SiC+SiC）/`-2.82%`（SiC+IGBT）；Cycle B（0–165 km/h）滞环后仅 2 次切换，动态机械旁路 `20.869` 优于物理星接 `-0.60%` 且优于固定 OEW `-0.09%`（SiC+IGBT `-0.62%`）。 |
+| P16 | 独立软切换模型构建与双 Variant 冒烟 | PASS | `build_softswitch_model` 生成 `models/PMSM_Star_OEW_SoftSwitch_R2026a.slx`，`PHASE1_ELECTRONIC` 与 `PHASE2_MECH_BYPASS` 均通过 `Update Diagram` 和 `0.015 s` 开关级短仿真（`results/raw/softswitch/p18_p19_final.log`）。 |
+| P17 | 阶段一电子式双向无扰切换开关级验收（7 工况） | PASS / CHECK | `results/softswitch/p17_phase1_acceptance.csv`：双向阶跃、自动加减速、再生制动 5 组全部 **PASS**（ΔT `2.12–4.84 N·m`，电子星接 `i0=0.00018 A`、`INV2 Sw=0.0 W`、`INV2 Cond=148.0 W`）；2 μs 死区+S1 稳态转矩达标、实测 INV2 开关损耗降 `34.9%`，因 `i0=12.44 A` 记 `CHECK`；硬共母线直钳零序峰值 `7,174.9 A`（`DIAG_CONFIRMED`）。 |
+| P18 | 阶段二机械旁路 ZCS/ZVS 软切换开关级验收（4 工况） | PASS / CHECK | `results/softswitch/p18_phase2_acceptance.csv`：反向 ZVS 闭合（`0.00 V`）与三相同步 ZVS 断开（`0.96 V`）全部 **PASS**；全部 4 组触头电压 `< 1.75 V` 无弧、ΔT `2.31–3.31 N·m`、稳态 `INV2 Cond=0 W`、`Bypass=18.42 W`（150 N·m）；逐相断开揭示第 2 极并联环流（43.95 A @ 1.54 V，第 1 极 `-4.43 A`、第 3 极 `-0.95 μA`），如实记 `CHECK`。 |
+| P19 | 高清工程图、技术报告与 8 页中文 PPTX | PASS | `plot_softswitch_results` 导出 8 组 PNG+SVG 图；完成 `docs/softswitch_technical_report.md` 与 `docs/Star_OEW_SoftSwitch_P13_P20.pptx`，并在 PowerPoint 中导出 8 页 PNG 目视检查确认零重叠。 |
+| P20 | 文档同步、变更记录与分阶段 GitHub 推送 | PASS | 更新 `README.md`、`VALIDATION.md`、`progress.md`、`PROJECT_HANDOFF.md`、`CHANGELOG.md`，保留原固定四拓扑资产与用户未提交文件，分阶段提交至 `codex/r2026a-topology-comparison`。 |

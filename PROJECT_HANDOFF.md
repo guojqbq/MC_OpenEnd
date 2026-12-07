@@ -1,5 +1,20 @@
 # RM108 四拓扑交接
 
+## 2026-12-07 动态切换交接
+
+当前开发分支接续 P12 的 `d2d0f11`，参数仓库版本为 `e4da21c`，本机运行环境为 R2026a Update 2。已在原四 Variant 模型执行短仿真，重跑 P5/P6/P7/P10。P12 的常参数解析和效率预算影响已独立记录。完整磁饱和包络、热边界与极限附近全矩阵复核仍属 PARTIAL。
+
+动态研究入口见 [README](README.md)，结果及限制见 [技术报告](docs/star_oew_report.md) 和 [验收](VALIDATION.md)。
+
+| 交付 | 路径 |
+| --- | --- |
+| 电子切换独立模型 | [RM108_Star_OpenEnd_R2026a.slx](results/star_oew/RM108_Star_OpenEnd_R2026a.slx) |
+| 机械旁路独立模型 | [RM108_Star_OpenEnd_Bypass_R2026a.slx](results/star_oew/RM108_Star_OpenEnd_Bypass_R2026a.slx) |
+| 新增 Map、循环、波形、验收和测点 | [results/star_oew](results/star_oew/) |
+| 汇报 | [P13–P20 PPTX](docs/RM108_Star_OpenEnd_P13_P20.pptx) |
+
+展开原始门极和详细波形时，读取本地 `results/star_oew/raw` 内每工况的 MAT。Map 和验收表可从 README 的入口重新生成。弱磁回返、死区诱发零序偏差及机械带载转移各自仍需验证。源磁链/交叉饱和、退磁、铁耗、实际开关曲线和触点时序是后续缩小不确定性的输入。
+
 交付分支 `codex/r2026a-topology-comparison`。P4 历史基线 `d6b59c87ace8d884b447cf0dc194ca99520d58fb`，本次任务入口 `99f52e8`。MATLAB `26.1.0.3346908 (R2026a) Update 5`。参数仓库 `guojqbq/MC_RM108_Softswitch` 固定于 `e4da21c294b4165d707ba2a1a44b4823b8e70725`。
 
 ## 交付位置

@@ -97,3 +97,9 @@ Excel 饱和磁链曲线、IGBT 实装基准、并联均流、器件结温和采
 | PPTX 重建与 PowerPoint 验证 | NOT-RUN | 已修改生成源码，原二进制仍为 P11 版本。 |
 
 独立参考计算实际在 JavaScript 执行环境运行，不是 MATLAB 仿真；完整状态 PARTIAL。
+## P13–P20 动态软切换验收
+
+- **P12 复跑。** R2026a Update 2 对四固定模型均完成 Update Diagram 和短仿真。四组历史比较列和有限值掩码通过逐行回归。完整额定/峰值能力仍依赖高电流磁链、退磁和热边界。证据见 [复跑数据](results/p12_replay/historical_replay_checks.csv)、[固定模型短仿真](results/p12_replay/switching_checks.csv) 和 [效率预算敏感性](results/p12_replay/efficiency_budget_checks.csv)。
+- **电子双向切换。** 4 ms 分配斜坡。窗口内检查 20 A 零序峰值、700 A 相电流峰值、20 rpm 转速偏差、`max(10 N·m, 10% 载荷)` 平滑转矩扰动、8 ms 完成时间、门极重叠和钳位占空比差。18 次方向试验有 6 次通过，覆盖零死区的名义低速电动、步长细化和 14 kHz 再生。见 [名义和扰动结果](results/star_oew/switching_all.csv)、[载频试验](results/star_oew/switching_sensitivity.csv)、[死区补偿](results/star_oew/switching_compensation.csv) 和 [实际波形](results/star_oew/figures/bidirectional_waveforms.png)。
+- **效率与循环。** 稳态 Map、动态过渡能量、最优分配、可行域边界和循环结果独立归档。动态效率表用验收列标记真实仿真点。估算为部分效率。循环策略保持优化开绕组，无已验证切换节能。见 [新结果](results/star_oew/)。
+- **机械旁路。** 理想触点三相独立建模，动作门槛为 5 A、5 V。静止零载两次动作通过，动作前最高压差 1.402 V。2,000 rpm、45 N·m 保持闭锁。见 [机械验收表](results/star_oew/bypass_checks.csv)。

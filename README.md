@@ -59,3 +59,19 @@ plot_four_topology                          % 八张 PNG 与 SVG
 ## 安全边界
 
 仅允许仿真和研究脚本工作；不得改动原有电机控制固件、烧写硬件、控制电机台架，或覆盖参数来源目录。模型应保存为独立、可复现的 `.slx` 工程。
+
+## P13–P20 星接与开绕组动态切换
+
+本研究在四固定拓扑交付之后增加独立的电子切换与机械旁路模型。主报告见 [RM108 星接与开绕组技术报告](docs/star_oew_report.md)，参数和模块沿用记录见 [代码审计](docs/star_oew_audit.md)，汇报见 [P13–P20 PPTX](docs/RM108_Star_OpenEnd_P13_P20.pptx)。
+
+```matlab
+addpath('scripts')
+run_star_oew_switching('all')
+study_star_oew_transition_energy
+run_star_oew_bypass
+study_star_oew_efficiency
+study_star_oew_cycle
+plot_star_oew
+```
+
+固定拓扑模型仍从 `models/PMSM_Topology_Comparison_R2026a.slx` 运行。P12 复核输出位于 `results/p12_replay`。复现时将该目录传给 `run_four_topology` 的 P5、P6、P7 和 P10，再运行 `audit_p12_replay`。新增模型、验收、效率 Map 和绘图数据位于 `results/star_oew`。完整门极与仿真原始记录保存在本地同目录的 `raw` 子目录，仓库内的 [原始文件清单](results/star_oew/raw_inventory.csv) 记录文件大小和 SHA-256。双向通过只适用于报告中标记 PASS 的工况。当前条件循环中固定 S1 的净能耗低于电子策略。

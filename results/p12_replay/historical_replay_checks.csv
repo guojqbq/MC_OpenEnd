@@ -1,0 +1,5 @@
+File,Metric,Rows,JointFinite,MaskChanges,MaxAbsDifference,Pass
+case01_envelope,ShaftTorque_Nm,11584,11584,0,0,1
+case02_envelope,ShaftTorque_Nm,4344,4344,0,0,1
+case03_efficiency_map,PartialEta_pct,12728,7727,0,0,1
+cycle_energy,Net_kWh_per_100km,4,4,0,0,1
